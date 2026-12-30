@@ -111,6 +111,7 @@ Blog 顶部可返回已到达的步骤。正文与页面均可拖选文字后点
 - [docs](docs/) 包含 [产品需求](docs/产品需求文档.html)、[美术与交互规范](docs/美术与交互规范.html)、[16 项任务](docs/任务清单.md)、静态预览及历史包。**docs/index.html 只用于设计评审**，实际工作请从启动脚本进入。
 - [app](app/) 为应用，server.py 启动本机 HTTP 服务，core 管理 SQLite、模型和表格，web 为浏览器端，tests 是集成测试。
 - [任务文件](.scratch/seo-workbench/issues/) 每项一份，前置编号见任务清单。
+- 仓库不包含以下本机内容（已在根 `.gitignore` 排除）：`.scratch/` 开发草稿与验收截图、`app/runtime/` 随包便携 Python（33 MB，缺失时启动脚本回退到本机 Python）、`app/verification/` 及全部 `*.sqlite3` 本地数据与模型密钥。
 - 未指定 INKFLOW_HOME 且项目没有现成的 verification 数据库时，Windows 数据默认保存在 %LOCALAPPDATA%\Inkflow\workbench.sqlite3。编辑框需显式保存。在「历史与恢复」将旧版恢复为新修订，项目恢复点可生成独立副本。恢复点依赖同一数据库。完整备份请停服后复制数据库。数据为本机明文，勿将凭据填入资料。可通过 INKFLOW_HOME 设置独立数据目录，避免两个服务同时打开同一数据文件。
 - 选择与密钥匹配的服务商。支持 OpenAI、腾讯云 TokenHub 广州 / 新加坡和本机自定义预设。自定义服务在启动前用 INKFLOW_PROVIDER 指定可信 HTTPS 根路径（含协议版本前缀）。同一时间仅一个连接，切换时清空输入。连接失败保留原连接，401 请先核对接收方、地域、套餐和授权。
 - TokenHub 广州可以读取本机启动进程的环境变量 `tencenttokkenhub_API_KEY`，存在时才出现「使用环境密钥识别」。只在点击后查询该接入点的模型目录。断开会清除工作台的活动连接，环境变量仍由启动环境管理。接收方改变后，到「用量与限额」确认价表切换，项目额度与历史账目保留。
