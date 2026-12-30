@@ -1,0 +1,98 @@
+.kw{--kwHeight:clamp(500px,65vh,760px)}
+.kw .page{padding-top:26px}
+.kw .lead{font-size:13px;margin-top:4px}
+.kwInfo{font-size:13px;margin-top:8px;color:var(--sub)}
+.kwInfo summary:hover,.kw details summary:hover{color:var(--action)}
+.kwWeek,.kwBox{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0}
+.kwWeek{padding:16px 20px;margin:18px 0}
+.kwWeek p{margin-top:8px}
+.kwPlaced{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.kwPlaced button{color:var(--ok);overflow-wrap:anywhere}
+.kwPlaced svg{width:14px;height:14px}
+.kw .kwRow summary,.kw .kwPick summary{min-height:22px}
+.kw .kwPick details{flex:1}
+.kw .kwRow summary:after,.kw .kwPick summary:after{width:6px;height:6px;color:var(--sub)}
+.kw .kwRow{padding-block:8px}
+.kw .kwPick{align-items:center}
+.kw .kwPick .icon{align-self:center}
+.kw .kwHeading button{gap:4px;font-size:12px}
+.kwWeek input,.kwWeek select,.kw input[type=search]{font-size:13px;padding:8px 10px;height:36px}
+.kwWeek .btn,.kwWeek .primary{height:36px;padding:0 12px;font-size:13px}
+.kw h3{font:600 16px/1.5 var(--sans)}
+.kwDrafts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:10px;margin-top:14px}
+.kwDrafts>div{background:var(--soft);border-radius:6px;padding:8px 10px 8px 14px;display:flex;align-items:center}
+.kwDraft{display:grid;text-align:left;justify-content:stretch;gap:1px;flex:1;overflow-wrap:anywhere}
+.kwDrafts .icon,.kwPick .icon{flex:none}
+.kwLayout{display:grid;grid-template-columns:minmax(185px,19%) minmax(0,1fr) minmax(275px,28%);gap:16px;align-items:start}
+.kwBox{display:flex;flex-direction:column;max-height:var(--kwHeight);overflow:hidden}
+.kwHeading{padding:16px 16px 12px;overflow-wrap:anywhere}
+.kwHeading input{margin-top:12px}
+.kwHeading small{display:block;margin-top:4px}
+#kwTargets,#kwResults,.kwPicks{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#kwTargets{padding:0 8px 8px}
+.kwTarget{display:block;position:relative;text-align:left;width:100%;padding:11px 9px;border-radius:6px;overflow-wrap:anywhere}
+.kwTarget strong{font-size:13px;display:block}
+.kwTarget:has(em){padding-right:34px}
+.kwTarget em{position:absolute;top:12px;right:6px;font:12px var(--sans);color:var(--ok)}
+.kwTarget small{display:block;margin-top:3px;font-size:11px}
+.kwTarget.on,.kwFilters .on,.kwTarget:hover{background:var(--tint);color:var(--action)}
+.kwTabs,.kwFilters,.kwSub,.kwPick{display:flex;align-items:center}
+.kwTabs{gap:18px;border-bottom:1px solid var(--line);padding:0 16px}
+.kwTabs button{font-size:13px;padding:6px 0 10px;border-bottom:2px solid transparent;color:var(--sub)}
+.kwTabs .on{color:var(--ink);font-weight:600;border-color:var(--red)}
+.kwFilters{padding:12px 16px;gap:10px}
+.kwFilters button{font-size:12px;flex:none;border-radius:5px;padding:8px}
+.kwFilters svg,.kwSub svg,.kwHeading svg{width:15px;height:15px}
+.kwRow{display:grid;grid-template-columns:minmax(0,1fr) 54px 32px 36px 34px;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.geo .kwRow{grid-template-columns:minmax(0,1fr) 54px 42px 34px}
+.kwRow>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.kwRow .icon{width:32px;height:32px;border:1px solid var(--line);border-radius:50%}
+.kwRow .icon[aria-label^="移除"]{background:var(--tint);color:var(--action);border-color:transparent}
+.kwRow:hover,.kwLabels{background:var(--soft)}
+.kwLabels{color:var(--sub);font-size:12px;position:sticky;top:0;padding-block:7px}
+.kwRow summary,.kwPick summary{list-style:none;overflow-wrap:anywhere}
+.kwRow details[open],.kwPick details[open]{padding:6px 0}
+.kwRow small,.kwPick small{font-size:11px;overflow-wrap:anywhere}
+.kwPager{padding:10px 16px;position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+.kwPicks{padding:0 16px 12px}
+.kwSub{justify-content:space-between;border-top:1px solid var(--line);padding:12px 0 6px;font-size:13px}
+.kwPicks>small+.kwSub{margin-top:14px}
+.kwPick{gap:8px;align-items:baseline;font-size:13px;padding:5px 0}
+.kwPick>b,.kwPick>button:first-child{background:var(--soft);color:var(--sub);font-size:11px;width:28px;text-align:center;flex:none;border-radius:4px;padding:2px}
+.kwPick>b,.kwPick>button:first-child:hover{background:var(--tint);color:var(--action)}
+.kwPick .icon{margin-left:auto;width:20px;height:20px;align-self:flex-start;color:var(--sub)}
+.kwPick .icon svg{width:14px;height:14px}
+.kwSave{padding:12px 16px;border-top:1px solid var(--line)}
+.kwSave button{width:100%}
+.kwEmpty{text-align:center;padding:54px 18px}
+.kwEmpty>svg{color:var(--action);width:34px;height:34px}
+.kwEmpty h2{margin:12px 0 8px}
+.kwEmpty .actions{margin:22px auto 12px;justify-content:center}
+@media(max-width:1120px){
+ .kwLayout{gap:10px;grid-template-columns:180px minmax(0,1fr) 260px}
+ .kwRow{padding-inline:9px;gap:4px}
+}
+@media(max-width:940px){
+ .kwLayout{grid-template-columns:minmax(0,1fr) 280px}
+ .kwLayout>aside:first-child{grid-column:1/-1}
+ .kwLayout>aside:first-child .kwHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .kwHeading input{margin-top:0;max-width:50%}
+ #kwTargets{display:flex;gap:4px;overflow-x:auto}
+ .kwTarget{width:170px;flex:none}
+}
+@media(max-width:740px){
+ .kwLayout{grid-template-columns:minmax(0,1fr)}
+ .kwWeek{padding:12px}
+ .kwWeek .actions{gap:8px}
+ .kwWeek input{max-width:148px}
+ .kwWeek .btn,.kwWeek .primary{padding-inline:9px}
+ .kwTabs{gap:12px;padding:0 10px}
+ .kwTabs button{font-size:12px}
+ .kwFilters{padding:10px}
+ .kwRow{grid-template-columns:minmax(0,1fr) 40px 24px 28px 28px;font-size:12px}
+ .geo .kwRow{grid-template-columns:minmax(0,1fr) 42px 40px 28px}
+ .kwRow .icon{width:28px;height:28px}
+ .kwRow small,.kwLabels{font-size:11px}
+ .kwBox{max-height:min(65vh,580px)}
+ .kwEmpty .actions{flex-direction:column}
+}

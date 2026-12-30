@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkflow · 1.1 界面验收</title><style>
+body{max-width:1100px;margin:48px auto;padding:0 5%;background:#fffff9;color:#241e20;font:16px/1.8 Arial,"Microsoft YaHei",sans-serif}
+h1,h2,summary{font-family:"Noto Serif SC",SimSun,serif}h1{font-size:clamp(26px,4vw,44px);margin:18px 0}
+a,small{color:#b42e08}a{margin-right:18px}li{margin-bottom:12px}summary{cursor:pointer;font-size:20px}
+img{border:1px solid #d5d0ca;border-radius:8px;display:block;margin:16px auto;max-width:100%;height:auto}
+details{padding:16px 0;border-top:1px solid #d5d0ca}code{overflow-wrap:anywhere}
+</style><main><small>INKFLOW　 /　2026.12.27</small><h1>1.1 界面验收</h1><a href="../产品需求文档.html#ui1">产品需求</a><a href="../美术与交互规范.html#ui3">六幅横幅</a>
+<h2>三轮复审</h2><ol>
+<li><b>文章流程</b>　检查生成期间的步骤、保存后滚动位置与正文提交。改用常驻七步标记和底部操作栏，去掉重复标题和统计。离线新建、手写方案、编辑大纲、撰写、质检、验收、ZIP 下载通过。</li>
+<li><b>设置与文件</b>　发现窄屏隐藏齿轮，改为全尺寸常驻入口。用测试资料核对本地搜索、版本下载的文本内容和浏览器集合页计数。完成设置分类与 14 个页面的首轮宽度检查。</li>
+<li><b>全站与连续操作</b>　增加横幅和本地诊断。复查窄屏裁切、提示遮挡与任务刷新。调整保存提示和首页局部刷新，修复测试在弹窗下误选同名入口的问题。以模拟任务验证关键词焦点、键盘单选和未保存标题保留。</li></ol>
+<h2>复测范围</h2><p>Chrome 无头模式，隔离数据库。15 个页面分别检查 320、360、390、720、810、981、1024、1366 px 的横向溢出。文章七步另测 360、768、1280 px。截图来自测试稿，含用于验证规则提示的短文和重复样例。未使用真实模型、外部账单或生产资料。</p>
+<p>通过 controls、manuscript、continuity、desk、collections、collection-rules 六组脚本。Python 53 项测试中，来源校验用例有一次 WinError 10053，后续完整套件连续三次通过，原因未确定。</p>
+<p>复现时使用独立空目录作为 INKFLOW_HOME，在测试端口启动服务并设置 INKFLOW_TEST_PORT。确保 Node 可解析 playwright-core，本机已装 Chrome。先执行 <code>node app/tests/manuscript.cjs</code>，再运行 continuity、desk 和其他脚本。设置 SNAP=1 可在 output/playwright 生成新截图。后端运行 <code>python -B -m unittest discover -s app/tests</code>。</p>
+<h2>界面截图</h2><details open><summary>首页</summary><img loading="lazy" alt="首页" src="home.png"></details><details><summary>模型使用</summary><img loading="lazy" alt="模型使用" src="settings.png"></details><details><summary>本地文件 · 360 px</summary><img loading="lazy" alt="本地文件 · 360 px" src="files.png"></details><details><summary>1 · 填写需求</summary><img loading="lazy" alt="1 · 填写需求" src="step1.png"></details><details><summary>2 · 确认方案</summary><img loading="lazy" alt="2 · 确认方案" src="step2.png"></details><details><summary>3 · 生成大纲</summary><img loading="lazy" alt="3 · 生成大纲" src="step3.png"></details><details><summary>4 · 确认大纲</summary><img loading="lazy" alt="4 · 确认大纲" src="step4.png"></details><details><summary>5 · 撰写正文</summary><img loading="lazy" alt="5 · 撰写正文" src="step5.png"></details><details><summary>6 · 检查文章</summary><img loading="lazy" alt="6 · 检查文章" src="step6.png"></details><details><summary>7 · 下载文章</summary><img loading="lazy" alt="7 · 下载文章" src="step7.png"></details><details><summary>知识库</summary><img loading="lazy" alt="知识库" src="x-sources360.png"></details><details><summary>SEO 诊断</summary><img loading="lazy" alt="SEO 诊断" src="x-seo1366.png"></details><details><summary>集合页生产</summary><img loading="lazy" alt="集合页生产" src="collections360.png"></details></main></html>

@@ -1,0 +1,214 @@
+{
+  "keyword": "FCX24 vs FCX18",
+  "language": "英语",
+  "length": "600-750",
+  "kind": "博客",
+  "brief": {
+    "内容目标": "策略：写英语购买指南，面向小室内场地，先给40–80词直接答案并命名两款S Brushless RTR，按空间适配而非速度做推荐。",
+    "目标读者": "策略：用第二人称和平实美式英语，服务首次购买室内RC crawler的读者；不写性能承诺。",
+    "搜索意图": "策略：围绕“哪款更适合窄门/小车场”的真实问题，比较宽度、长度、轴距和离地间隙，而不是竞速表现。",
+    "文章角度": "策略：以适配为先；两款宽度相同，不能只凭宽度推荐，需用长度、轴距、离地间隙和纸张模板判断。",
+    "采用的品牌信息": "策略：仅采用FMS资料中两款S Brushless RTR：FCX24S Power Wagon（237×126×126 mm，轴距139 mm，最小离地26 mm）与FCX18S LC80（282×126×136 mm，轴距160 mm，最小离地35 mm）；两款发射机均需4节AAA。",
+    "采用的报告洞察": "未使用",
+    "必须覆盖": "策略：四段结构——1) 40–80词直接答案+两款名称+决策规则；2) 宽度与长度，含假设140 mm门洞、250 mm停车位、五维表、每款一个描述性链接且仅放链接数组；3) 纸张矩形检查及轴距/离地间隙注意事项；4) 行车前清单与下一步。讲清45 mm车长差与250 mm停车位下32 mm越界，居中时门边余量每侧7 mm，假设示例非实测。",
+    "明确排除": "策略：不写FAQ、速度/售价/续航、测试/奖项/排名、其他车型、重复表格或竖线表格；正文不放引用；不凭宽度单独推荐；不编造链接或数据；不把假设当实测。"
+  },
+  "titles": [
+    "FCX24 vs FCX18: Which Fits Your Small Indoor Course?",
+    "FCX24 vs FCX18: Narrow-Gate Fit for Indoor Crawlers",
+    "FCX24 vs FCX18: Paper Template Check Before Buying"
+  ],
+  "title": "FCX24 vs FCX18: Which Fits Your Small Indoor Course?",
+  "reason": "推荐第一项：以主词开头且52字符，符合25–60字符；直接点明小室内场地适配问题，匹配搜索意图，且不承诺速度或性能。第二项偏窄门场景，第三项偏模板检查，作为不同角度的备选。",
+  "outline": [
+    "1. 首节直答与决策规则（公开小标题：FCX24 vs FCX18: The Short Answer；目标：先用40–80词直答，再点名 FCX24S Power Wagon S Brushless RTR 与 FCX18S LC80 Toyota Land Cruiser 80 S Brushless RTR，并给出“按长度、轴距、离地间隙和纸张模板判断适配，不按宽度或速度”的决策规则；证据：FMS资料两车宽均126 mm，长237/282 mm、轴距139/160 mm、最小离地26/35 mm，发射机均需4节AAA；篇幅：90 prose words；次词：indoor RC crawler；模块：无；必写：首节先直答、两款全名、按适配不按速度、不凭宽度单独推荐；待核实：无实测、转弯半径或通过性保证，不写；排除：速度、售价、续航、排名、奖项、其他车型、FAQ）",
+    "2. 宽度与长度：假设140 mm门洞与250 mm停车位（公开小标题：Width Is a Tie; Length Changes the Fit；目标：说明两车宽度相同，解释45 mm车长差与250 mm停车位下32 mm越界不是同一概念，并说明居中时门洞每侧余量7 mm；证据：FMS五维静态尺寸；篇幅：230 prose words；次词：wheelbase；模块：1个五维表（长、宽、高、轴距、最小离地间隙），仅本节；链接模块仅置 links 数组，每款一条描述性链接，正文不放URL；必写：140 mm门洞、250 mm停车位、45 mm与32 mm区分、居中每侧7 mm、假设非实测、不凭宽度单独推荐；待核实：实际通过性与转弯半径不写；排除：重复表格、竖线表格、其他车、性能承诺、正文引用）",
+    "3. 纸张矩形检查（公开小标题：What a Paper Template Can Tell You；目标：回答纸张模板能测什么，给出剪出237×126 mm与282×126 mm矩形并放到门洞、停车位和静态路径上核对的方法，提醒模板只测平面占位，轴距、最小离地间隙、轮胎或底盘凸出与转向扫掠需另核；证据：FMS静态尺寸、轴距与最小离地间隙；篇幅：180 prose words；次词：ground clearance、wheelbase；模块：无；必写：纸张矩形步骤、轴距与离地间隙注意事项、假设示例非实测；待核实：转弯半径、实际障碍通过性、间隙保证均待核实不写；排除：把模板当实测、速度、售价、续航、排名、奖项、其他车）",
+    "4. 行车前清单与下一步（公开小标题：Before You Drive: Check These First；目标：回答行车前还需要什么，给出量场地、剪模板、核对轴距与离地间隙、预留门边和停车位余量、准备发射机4节AAA、检查地面与可移障碍物的清单，并以按实测场地尺寸二选一作为下一步；证据：品牌资料仅尺寸与发射机AAA；篇幅：150 prose words；次词：indoor RC crawler；模块：无；必写：清单与下一步、不重复前文总结；待核实：电池续航、速度、价格、测试、奖项、排名均无依据不写；排除：FAQ（所给问题为编辑设问非真实读者追问）、编造链接或数据、新增车型）"
+  ],
+  "parts": [
+    "For a small indoor course, fit decides the choice, not speed. Both the FMS 1:24 FCX24S Power Wagon S Brushless RTR and the FMS 1:18 FCX18S LC80 Toyota Land Cruiser 80 S Brushless RTR are 126 mm wide, so width alone cannot separate them. Choose by length, wheelbase, ground clearance, and a paper template.\n\nMeasure first. If the tightest gate or parking space is the limiting factor, choose the shorter FCX24S. If you have room for a longer footprint, the FCX18S offers more length, wheelbase, and minimum ground clearance. Do not pick either one on width alone.",
+    "Width does not break this tie. The FCX24S Power Wagon S Brushless RTR and the FCX18S LC80 Toyota Land Cruiser 80 S Brushless RTR both list a 126 mm width. Because that figure is identical, width alone cannot tell you which truck suits your small indoor course. The decision moves to length and footprint.\n\nAs a hypothetical example, picture a 140 mm gate and a 250 mm parking space. Centered, either 126 mm body would leave 7 mm per side at the gate. In the 250 mm space, the 282 mm FCX18S would overhang by 32 mm. That overhang compares one truck with a space; the 45 mm length difference compares the two models with each other. These examples are illustrative, not measurements.\n\nThe published dimensions below give the full contrast. The FCX18S is 45 mm longer and has a 21 mm longer wheelbase, stands 10 mm taller, and lists 9 mm more minimum ground clearance. These static figures help you judge footprint, but they do not establish turning radius or obstacle clearance.\n\nFor parking, measure usable length. In the hypothetical 250 mm space, the 237 mm FCX24S would fit with 13 mm to spare. If your space is close to that size, treat the shorter footprint as your starting point; if the longer body fits, compare wheelbase and clearance next.",
+    "A paper template tells you whether a truck's flat footprint fits your gate, parking space, and a marked indoor path. Cut two rectangles, 237 by 126 mm for the FCX24S and 282 by 126 mm for the FCX18S, and move them through the course. It shows planar fit only, not whether the chassis can clear obstacles or turn.\n\nMark your tightest gate and parking space on the floor, then lay each rectangle inside both and along your intended path. Watch for overhang at the parking space and side margin at the gate when the rectangle is centered. Any dimensions used here are illustrative examples, not measurements of your room.\n\nThe paper test does not show wheelbase or minimum ground clearance. With listed wheelbases of 139 mm and 160 mm and minimum clearances of 26 mm and 35 mm, you still need to check floor obstacles, ramp transitions, and tire or body edges that could sit outside the rectangle. A flat template also cannot confirm steering sweep or turning room, so leave extra space and check those points separately. Start by cutting both rectangles and placing them at your tightest gate.",
+    "Before you drive, confirm the footprint on your floor, not on the box. The published list adds one practical item: the transmitter needs four AAA batteries. Then measure your tightest gate and parking space, cut both paper rectangles, and check wheelbase and minimum ground clearance against floor obstacles.\n\nYour checklist starts with a tape measure: record the narrowest gate, the parking space length, and any low transitions. Lay the 237 by 126 mm and 282 by 126 mm rectangles in both spots, noting gate margin per side and any overhang. Clear loose objects from the path. Plan extra room for steering sweep, which the published dimensions do not state.\n\nYour next action is a paper fit with both templates at your real gate and parking space. Compare the results with the listed 139 mm and 160 mm wheelbases and 26 mm and 35 mm minimum clearances, treating those figures as reference points rather than guarantees. If space is tight, start with the shorter FCX24S; if the longer footprint fits, the FCX18S is the other candidate. Let measured fit decide."
+  ],
+  "review": "总评：四节结构完整，标题52字符且以主关键词“FCX24 vs FCX18”开头；公开小标题、正文、表格、链接均为英语；无FAQ正确；未写价格、续航、排名、奖项、测试或其他车型；两车宽度均为126 mm，尺寸与差值（45、32、13、7、21、10、9）计算正确；五维表仅第二节一处；每款一条链接且仅在links数组，URL与品牌资料一致。主要问题：首节“tightest gate or parking space”并列为限因，易被读成凭门宽选车；正文缺少精确次词“indoor RC crawler”；第二节第二段5句，超出2–4句；第三节“Any dimensions used here...”把公开尺寸与假设示例混在一起；第四节重复第三节测量/剪纸模板步骤，末段又复述前文决策，违反“无冗余末节总结”；第四节标题“Before You Drive”与购买前选型内容混杂；正文约688词，在600–750内但高于650预算，第四节约179词超150目标。\n\n第1节（The Short Answer）：首段54词，40–80词直答达标，点名两款全名并说明宽度相同；第二段给决策规则；两段约54/43词、3/4句，合规。要改：第二段“If the tightest gate or parking space is the limiting factor, choose the shorter FCX24S”把门洞宽度与停车位长度混为同一限因；门宽相同，不能因门窄选短车，应改为门宽只判断126 mm能否通过，选型看停车位/路径长度、轴距和离地间隙。“width alone cannot separate them”与第2节首段重复，可删一处。待补：本节未出现精确次词“indoor RC crawler”，可自然加入，勿堆砌；“not speed”仅否定对照，无速度数据，若禁写从严可删。\n\n第2节（Width Is a Tie; Length Changes the Fit）：表格五维数值与品牌资料一致，仅本节；两条链接描述和URL正确且仅在links数组；140 mm门洞每侧7 mm、250 mm停车位下32 mm越界、45 mm车长差与32 mm越界的区分均正确，假设声明有。要改：①第二段有5句（As.../Centered.../In.../That.../These...），超过2–4句；建议合并最后两句，不要拆成两段以免低于40词。②表内型号省略“FMS 1:24/1:18”和FMS，与正文全名不完全一致；至少首次定义短名或表内用全名。③“32 mm overhang”建议写明是相对250 mm停车位的总越界；若居中约为每端16 mm，避免读成单端。④首段再次完整复述两车名和126 mm宽度，与第1节重复，可压缩为“宽度仍相同”。⑤“The FCX18S is 45 mm longer... stands... lists...”句法略绕，可改为并列谓语。待核实：转弯半径、障碍通过性、离地间隙保证均无资料，文中已声明不成立，保持不写。\n\n第3节（What a Paper Template Can Tell You）：纸张矩形法、237×126/282×126、平面占位限制、轴距139/160与离地26/35注意事项、转向扫掠需另查均有；但“Any dimensions used here are illustrative examples, not measurements of your room”范围过宽，会把公开车型尺寸也说成示例；应限定为140 mm和250 mm是假设示例，车型尺寸为公开静态尺寸。结尾“Start by cutting both rectangles...”与第4节重复，建议删或改过渡；“minimum clearances”可统一为“minimum ground clearance”。精确次词“indoor RC crawler”仍未出现；“indoor path”不足以覆盖。待核实：转向扫掠、轮胎/底盘凸出、坡道过渡和障碍通过性均无资料，文中作为需另查项正确，不能写成保证。\n\n第4节（Before You Drive: Check These First）：清单含卷尺、门/停车位、低过渡、清障、转向余量、发射机4节AAA，方向正确；但第1–2段再次要求测量、剪两模板、核对轴距/离地，与第3节明显重复；末段“If space is tight... Let measured fit decide”复述第1/2节决策，属冗余末节总结，应删减。标题“Before You Drive”像已购车后的行车前检查，但末段回到“选短车/选长车”的购买决策；需统一为购买前核对加首次驾驶前准备，或把选型句移出。清单段说“Your checklist starts...”但AAA电池只在上一段提及，未进入清单项；可把电池列为清单项。“The published list adds one practical item”指代不清，建议改为“Published specifications also note...”。待核实：无续航、速度、价格、测试、奖项、排名依据，不要补。词数约179，超150目标，优先压缩重复段。\n\n必写核对：四节、直答、两款全名、宽度相同、不凭宽度单独推荐、140/250假设、五维表、两链接、轴距/离地注意、纸张模板、行车前清单、下一步、45/32区分、7 mm/侧、假设非实测均有；精确次词“indoor RC crawler”缺。禁写核对：无FAQ（正确，三问为编辑设问）；无竖线表格；无重复表格；无其他车型；无价格/续航/排名/奖项/测试；无正文引用/URL；无编造链接或数据；无性能承诺。速度仅以“not speed”否定对照出现，无速度数据。\n\n证据缺口与待核实：品牌资料仅静态尺寸和发射机4节AAA；转弯半径、障碍测试、离地保证、转向扫掠、轮胎/底盘凸出、实际门洞/停车位尺寸均未提供，已多次声明，不能外推。未见搜索摘要字段，无法核对语言与关键词；如交付模板要求，需补英文摘要并以主关键词开头。段落2–4句规则仅第二节第二段违反；其余段落约43–81词、3–4句，合规。",
+  "approvalVersion": 5,
+  "secondary": "indoor RC crawler, wheelbase, ground clearance",
+  "questions": "Which fits a narrow gate? What can a paper template tell me? What else do I need before driving?",
+  "meta": {
+    "title": "FCX24 vs FCX18: Which Fits Your Small Indoor Course?",
+    "summary": "Compare FCX24S and FCX18S for a small indoor course. Both are 126 mm wide; check length, wheelbase, clearance, and a paper template before buying."
+  },
+  "headings": {
+    "0": "FCX24 vs FCX18: The Short Answer",
+    "1": "Width Is a Tie; Length Changes the Fit",
+    "2": "What a Paper Template Can Tell You",
+    "3": "Before You Drive: Check These First"
+  },
+  "blocks": {
+    "0": {},
+    "1": {
+      "table": [
+        [
+          "Model",
+          "Length (mm)",
+          "Width (mm)",
+          "Height (mm)",
+          "Wheelbase (mm)",
+          "Minimum ground clearance (mm)"
+        ],
+        [
+          "FCX24S Power Wagon S Brushless RTR",
+          "237",
+          "126",
+          "126",
+          "139",
+          "26"
+        ],
+        [
+          "FCX18S LC80 Toyota Land Cruiser 80 S Brushless RTR",
+          "282",
+          "126",
+          "136",
+          "160",
+          "35"
+        ]
+      ],
+      "links": [
+        [
+          "FCX24S Power Wagon S Brushless RTR published specifications",
+          "https://www.fmshobby.com/products/fms-1-24-fcx24-power-wagon-brushless-rtr"
+        ],
+        [
+          "FCX18S LC80 Toyota Land Cruiser 80 S Brushless RTR published specifications",
+          "https://www.fmshobby.com/products/fms-1-18-fcx18-lc80-toyota-land-cruiser-80-brushless-rtr"
+        ]
+      ]
+    },
+    "2": {},
+    "3": {}
+  },
+  "notes": "Write an English buying guide for a small indoor course. Main keyword is the shopper's shorthand. Limit comparison to the exact two S Brushless RTR variants in the brand sheet. Recommend on fit, not speed. First title 25–60 characters, begin with main keyword. Strategy fields each a single string. Plan exactly four sections, budget 650 prose words excluding modules. 1. Direct answer in 40–80 words then name both variants and give decision rule. 2. Explain width vs length with a clearly hypothetical 140 mm opening and 250 mm parking space. One table of the five dimensions plus two descriptive links from the brand sheet in this section only. 3. Practical paper rectangle check including caveats on wheelbase and clearance. 4. Pre-drive checklist and next action. Only use FAQ if supported by supplied questions, do not duplicate the prose. No unverified claims, invented tests, awards, ranking, price or battery runtime. Do not repeat the table or introduce other cars. All prose in short paragraphs split by double newlines. No citations in public text. Both trucks have identical width. Never recommend either one on width alone. Distinguish the 45 mm length difference from the 32 mm overhang. Centered gate margin is 7 mm per side. Hypothetical examples are not actual measurements. Use one exact link per model and only in links array. No FAQ because questions are editorial, not reader research. Paragraphs 40-90 words, 2-4 sentences each. No pipe-delimited prose tables. No redundant last-section recap.",
+  "calls": [
+    {
+      "step": "plan",
+      "date": "2026-12-27T02:29:52",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 1002,
+      "output": 5291,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "outline",
+      "date": "2026-12-27T02:30:39",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 1466,
+      "output": 5664,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "write",
+      "date": "2026-12-27T02:31:21",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 2331,
+      "output": 978,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "write",
+      "date": "2026-12-27T02:31:26",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 2496,
+      "output": 2211,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "write",
+      "date": "2026-12-27T02:31:34",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 3020,
+      "output": 1660,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "write",
+      "date": "2026-12-27T02:31:41",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 3273,
+      "output": 1629,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    },
+    {
+      "step": "review",
+      "date": "2026-12-27T02:31:47",
+      "model": "deepseek/deepseek-flash",
+      "host": "tokenhub.tencentmaas.com",
+      "input": 3366,
+      "output": 16727,
+      "diagnostic": {
+        "limit": null,
+        "probe": false,
+        "thinking": "high",
+        "reportedModel": "deepseek/deepseek-flash",
+        "finish": "stop",
+        "reasoning": true,
+        "result": "ok"
+      }
+    }
+  ]
+}

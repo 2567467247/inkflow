@@ -1,0 +1,20 @@
+# ===== 绝不入库：本地数据与密钥 =====
+# SQLite 存档（含项目数据、历史与已保存的模型密钥）
+*.sqlite3*
+archive-location.txt
+.env
+.env.*
+
+# ===== 随包便携 Python（33 MB 二进制，按需自行解压） =====
+app/runtime/
+
+# ===== 本地验证产物、临时目录与开发草稿 =====
+app/verification/
+app/tmp*/
+.scratch/
+__pycache__/
+*.py[cod]
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db

@@ -1,0 +1,47 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+const port=Number(process.env.INKFLOW_TEST_PORT)
+assert(port&&![8765,8766].includes(port))
+async function test(){
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ const p=await browser.newPage({viewport:{width:1420,height:1000}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(4500)
+ const field=k=>p.locator('[data-key="'+k+'"]')
+ const click=async k=>{await p.locator('[data-desk="'+k+'"]').first().click();await p.waitForFunction(()=>!sending)}
+ const cmd=async k=>{await p.locator('[data-cmd="'+k+'"]:visible').first().click();await p.waitForFunction(()=>!sending)}
+ try{
+  await p.goto('http://127.0.0.1:'+port+'/#collections')
+  await field('url').waitFor()
+  if(process.env.SNAP)await p.screenshot({path:'../.scratch/pages.png'})
+  await field('url').fill('https://example.org/products/scale-truck')
+  await field('url').blur()
+  await p.waitForFunction(()=>document.querySelector('[data-key=pageType]').value==='详情页')
+  await click('step1')
+  assert.equal(await p.locator('.cpChip [data-tag=edit] span').innerText(),'scale truck')
+  await click('generate')
+  await field('descriptionMode').selectOption('补充首段')
+  await field('descriptionCopy').locator('.writeCell').fill('A precise example.')
+  await p.reload()
+  await field('descriptionCopy').waitFor()
+  assert.equal(await field('descriptionCopy').locator('.writeCell').innerText(),'A precise example.')
+  await click('save')
+  await cmd('settings')
+  await cmd('settings:files')
+  assert.equal(await p.innerText('#storedPages'),'1')
+  await p.reload()
+  await p.waitForSelector('#archiveManager')
+  await p.locator('#archiveManager summary').last().click()
+  await p.locator('[data-cmd^="storage:delete:"]').click()
+  await require('./decision.cjs')(p)
+  await p.waitForFunction(()=>document.querySelector('#storedPages').textContent==='0')
+  await p.click('[data-cmd="storage:clear"]')
+  await require('./decision.cjs')(p)
+  await p.waitForFunction(()=>!sending)
+  assert.equal(await p.evaluate(()=>sessionStorage.getItem('inkflow:resume:v2')),null)
+  assert.deepEqual(errors,[])
+  console.log('PDP inference, unsaved restore, settings, cache and disk deletion passed')
+ }catch(e){console.log(errors,(await p.innerText('body')).slice(-550));throw e}
+ finally{await browser.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})

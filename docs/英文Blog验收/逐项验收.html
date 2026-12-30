@@ -1,0 +1,814 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐项验收 · Inkflow</title><style>*{box-sizing:border-box}html{scroll-padding-top:94px}body{margin:0;background:#fffff9;color:#241e20;font:16px/1.88 Arial,"Microsoft Yahei",sans-serif}a{color:#a4300c;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}header{display:flex;align-items:center;gap:26px;padding:0 5%;height:72px;background:#fffff9;position:sticky;top:0;border-bottom:1px solid #241e2026;font-size:14px;z-index:1}.brand{font:600 27px/1.2 "Noto Serif SC","Source Han Serif SC","思源宋体","Songti SC",SimSun,serif;letter-spacing:-.035em;color:#241e20}em{font-style:normal;font-family:Arial;color:#fe3c01;font-weight:900;letter-spacing:-1px}small{margin-right:auto;color:#645c58}.open{background:#241e20;color:#fffff9;padding:6px 14px;border-radius:5px}main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:6%;width:min(90%,1420px);margin:42px auto 100px}aside{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;border-right:1px solid #241e2026;padding-right:15px;scrollbar-width:thin}aside a{display:block;color:#241e20;line-height:1.6;margin-top:16px;font-size:14px;font-weight:bold}aside .t3{margin-top:6px;font-size:12px;color:#655f59;font-weight:400}aside a:hover{color:#b42e08}article{max-width:1050px;overflow-wrap:anywhere}h1,h2,h3{font-family:"Noto Serif SC","Source Han Serif SC","思源宋体","Songti SC",SimSun,serif;font-style:normal;font-synthesis:none;font-weight:500;line-height:1.4;letter-spacing:normal;color:#241e20;text-shadow:none;text-wrap:pretty;overflow-wrap:anywhere}h1{font-size:clamp(28px,2.6vw,38px);margin:16px 0 30px}h2{font-size:clamp(22px,1.8vw,26px);font-weight:600;padding-top:28px;border-top:1px solid #241e2026;margin:60px 0 22px}h3{margin:36px 0 12px;font-size:20px;font-weight:600}.cap,aside strong{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#b42e08}p{margin:14px 0}li{margin:10px 0}ul,ol{padding-left:1.4em}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.78;min-width:570px}td,th{padding:12px;vertical-align:top;text-align:left;border-bottom:1px solid #dcdad5}th{background:#241e20;color:#fffff9;white-space:nowrap}td:first-child{min-width:86px;font-weight:600}tr:nth-child(even){background:#f7f6f0}tr:hover{background:#ffeae3}i{width:18px;height:18px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:7px;border:1px solid #241e2030}img{width:100%;border-radius:8px;border:1px solid #241e2026;display:block;margin:24px auto}.phone{max-width:345px}hr{border:0;border-top:1px solid #241e2026;margin:46px 0 22px}
+@media(max-width:920px){main{display:block;margin-top:22px}aside{position:static;max-height:172px;border:1px solid #241e2026;padding:10px 16px;margin-bottom:30px}header{gap:12px;font-size:12px;height:60px;justify-content:space-between}small{display:none}.brand{font-size:20px}.open{padding:6px}article{font-size:15px}h1{font-size:26px}h3{font-size:20px}}@media print{header,aside,.cap{display:none}main{display:block;width:100%;margin:0}article,table{font-size:10pt}table{min-width:0}h2,h3{break-after:avoid}tr,img{break-inside:avoid}img{max-height:17cm;object-fit:contain}th{background:white;color:black}.table{overflow:visible}}
+ article{overflow-wrap:anywhere}em{font-style:normal}table{font-size:14px}th{white-space:nowrap} article{overflow-wrap:anywhere}em{font-style:normal}table{font-size:14px}th{white-space:nowrap}</style></head><body><header><a class="brand" href="../index.html"><em>///</em> Inkflow</a><small>V0.9　/　逐项验收</small><a href="../产品需求文档.html">产品需求文档 ↗</a><a class="open" href="fcx24-vs-fcx18.html">英文读者稿 ↗</a></header><main><aside><strong>目录</strong><a class="t2" href="#new0">实测范围和修订</a><a class="t2" href="#new1">三轮测试、修复和复查</a><a class="t2" href="#new2">来源、范围及说法清单</a><a class="t2" href="#new3">确认单与交付件</a><a class="t2" href="#new4">SOP 一 · 技能看板</a><a class="t3" href="#new5">内部评分与 CORE-EEAT</a><a class="t3" href="#new6">防错测试</a><a class="t2" href="#new7">SOP 二 · 第 7–9 步与文案</a><a class="t3" href="#new8">方案、摘要、骨架和正文的 33 个小步</a><a class="t3" href="#s1">27 条文案规则</a><a class="t3" href="#s2">写前、写中、写后 22 项</a><a class="t3" href="#s3">禁用表达和交接</a></aside><article><div class="cap">Inkflow / 0.9</div><h1>英文 Blog 验收 · FCX24 vs FCX18</h1>
+<p><a href="fcx24-vs-fcx18.html">读者稿</a> · <a href="Inkflow-%E8%AF%BB%E8%80%85%E7%A8%BF.zip">浏览器下载的 ZIP</a> · <a href="%E6%96%B0%E7%89%88%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95.json">新版原始响应与用量</a> · <a href="%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95.json">首轮记录</a> · <a href="%E6%8E%A7%E4%BB%B6.png">桌面控件</a> · <a href="%E6%89%8B%E6%9C%BA.png">手机</a> · <a href="%E9%AA%8C%E6%94%B6.png">验收页面</a></p>
+<p>样稿在本机完成验收和导出，未发布。选题、角色和验收由本次测试代行。流程中的批准记录代表验收脚本操作，不能代表客户签发或真实读者调研。FMS 两款无刷车是自选公开案例，未将库存稿件或本地私有资料交给模型。</p>
+<h2 id="new0">实测范围和修订</h2>
+<p>腾讯云 TokenHub 的 deepseek/deepseek-flash 共两轮各 7 次成功响应，每轮为方案、大纲、四节正文、统稿各一步。返回字段只报告别名，无法据此独立确认底层日期版本。首轮输入 12,202、输出 19,276 tokens，新版输入 16,954、输出 34,160 tokens。按这两篇的调用记录汇总，未估算金额。没有保存 Key 或推理正文。</p>
+<ul>
+<li>首轮用 8765 原连接独立项目跑生成。首节在同宽条件下错误推荐短车，编辑锁段后继续。老版本混排了竖线表格和裸网址。将其转成结构化模块在 8766 复核，保留为编辑样本。</li>
+<li>新版 8766 独立项目从头实跑，主词、次词、读者问题、品牌资料均独立绑定，模型按中文大纲生成英文正文、表格和两条链接。四节初稿共 687 词。统稿指出首节仍把门宽和车位混写，漏次词，假设与公开数据混淆，末节重复。合并两轮结果做编辑修订，未将模型原样输出当成终稿。</li>
+<li>修改后的 Python 提示词与完整 URL 校验已通过离线回归。新版在线进程启动早于这些文件修订，在线回归通过文章要求补充等宽规则。不能声称新提示词单独解决了问题。</li>
+<li>第三节补充三个词后关联两条证据自动回到待核实，逐条复核后再保存质检。最终稿 v40，637 词。将等宽反例保存为项目反馈与候选规则，通过回归，未激活或覆盖用户规则。</li>
+</ul>
+<h2 id="new1">三轮测试、修复和复查</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>发现</th>
+<th>修复与产品约定</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 启动与生成</td>
+<td>旧服务脚本 404 导致 userMessage 未定义。首节把车长当作通道宽度优势</td>
+<td>工作流合并到已有入口，错误处理独立，服务能力提示。核对等值属性，限制无依据链接。见 PRD 第一轮</td>
+<td>旧、新服务均能读稿。首轮 44 项测试通过</td>
+</tr>
+<tr>
+<td>2 操作与视觉</td>
+<td>原生选项难区分、173 个模型难找、手机主题入口隐藏</td>
+<td>导航和任务增加线性图标、选项副文案、分组和键盘焦点，增加多词模型过滤。见 PRD 第二轮、美术规范</td>
+<td>键盘选择教程，模型搜索 deepseek flash 命中 5 项，空结果禁用测试，清空恢复 173 项。手机可切换主题</td>
+</tr>
+<tr>
+<td>3 复核与交稿</td>
+<td>批量删除易串行，英文大纲太长，转置表漏检，模型原稿出现矛盾</td>
+<td>标签按项删除并作废旧预览，折叠章节计划，双向查同值，反馈预填，证据重核。见 PRD 第三轮</td>
+<td>含表头的三行删中间一行，预览从 3 变 0 再变 2。七种宽度无页面横溢。47 项后端用例与浏览器回归通过</td>
+</tr>
+</tbody></table></div>
+<h2 id="new2">来源、范围及说法清单</h2>
+<ul>
+<li><a href="https://www.fmshobby.com/products/fms-1-24-fcx24-power-wagon-brushless-rtr">A · FMS Power Wagon S Brushless RTR</a>，已打开核对 Specification 和 Need to Complete。长、宽、高、轴距、最低离地间隙依次为 237、126、126、139、26 mm。</li>
+<li><a href="https://www.fmshobby.com/products/fms-1-18-fcx18-lc80-toyota-land-cruiser-80-brushless-rtr">B · FMS LC80 S Brushless RTR</a>，同栏核对 282、126、136、160、35 mm。两款发射机均需四节 AAA。只对这两个版本有效。</li>
+<li>两条链接均放在第二节表格后，描述性锚文本分别为 Power Wagon brushless specifications 和 LC80 brushless specifications。按 FMS 站内使用规划。无其他外链。两页均为本次公开查询时可读的官方页面，未查全站内容覆盖。</li>
+<li>140 mm、250 mm 是编辑假设。纸模板是操作建议，无实测；不推断转弯半径或通过能力。无实景图片需求，改用规格表和纸模板步骤，无待补图或替代文字。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>工作标记</th>
+<th>读者位置</th>
+<th>原始依据或计算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>§1 长度差</td>
+<td>B−A，282−237＝45 mm</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>§2 同宽</td>
+<td>A、B 均 126 mm</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>§2 假设直门</td>
+<td>居中，(140−126)÷2＝7 mm</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>§2 假设车位</td>
+<td>250−237＝13 mm</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>§2 超出车位</td>
+<td>282−250＝32 mm，与车长差分开</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>§2 高度</td>
+<td>A 126，B 136 mm</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>§3 轴距</td>
+<td>A 139，B 160 mm</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>§3 最低离地</td>
+<td>A 26，B 35 mm</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>§4 遥控器</td>
+<td>A、B 的 Need to Complete，未声称随附</td>
+</tr>
+</tbody></table></div>
+<h2 id="new3">确认单与交付件</h2>
+<p>主词 FCX24 vs FCX18。英语 Blog，600–750 词。读者为首次购买室内攀爬车的人。按实际占地选择，回答狭窄直门、模板用途和试车前准备。无外部研究报告。八项策略、批准时版本号及原始理由见新版模型记录。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>标题原文</th>
+<th align="right">字符</th>
+<th align="right">主词位置</th>
+<th>决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FCX24 vs FCX18: Which Fits Your Small Indoor Course?</td>
+<td align="right">52</td>
+<td align="right">1</td>
+<td>推荐并选定。覆盖场地整体选择</td>
+</tr>
+<tr>
+<td>FCX24 vs FCX18: Narrow-Gate Fit for Indoor Crawlers</td>
+<td align="right">51</td>
+<td align="right">1</td>
+<td>门宽角度过窄，容易诱发错误建议</td>
+</tr>
+<tr>
+<td>FCX24 vs FCX18: Paper Template Check Before Buying</td>
+<td align="right">50</td>
+<td align="right">1</td>
+<td>操作具体，但弱化选购问题</td>
+</tr>
+</tbody></table></div>
+<p>搜索标题为 FCX24 vs FCX18: Which Fits Your Indoor RC Course?（49 字符）。搜索摘要为 Compare the FMS brushless Power Wagon and LC80 by width, length and clearance. Check your indoor course with two paper templates before you buy.（144 字符）。建议 slug 为 fcx24-vs-fcx18，未作为真实网址。统计含空格与标点。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>层级与问题</th>
+<th>必写、关键词、来源</th>
+<th align="right">原预算 / 终稿词数</th>
+<th>模块</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H2 Which truck fits a small indoor course?</td>
+<td>直答、版本、indoor RC crawler，A/B</td>
+<td align="right">90 / 97</td>
+<td>首段 48 词</td>
+</tr>
+<tr>
+<td>H2 How much space does each truck need?</td>
+<td>门宽、停车、层高，A/B 和假设</td>
+<td align="right">230 / 182</td>
+<td>五维表和两个链接</td>
+</tr>
+<tr>
+<td>H2 What can a paper template tell you?</td>
+<td>wheelbase、ground clearance，A/B</td>
+<td align="right">180 / 220</td>
+<td>纸模板步骤与局限</td>
+</tr>
+<tr>
+<td>H2 What should you check before buying?</td>
+<td>电池、版本和实测空间，A/B</td>
+<td align="right">150 / 138</td>
+<td>一个购买前动作</td>
+</tr>
+</tbody></table></div>
+<p>按段落空白拆分，不计标题、元数据、导航、表格和链接。14 段各 41–52 词，2–4 句，42 句均长约 15.2 词。无真实用户追问资料，未虚构 FAQ。</p>
+<h2 id="new4">SOP 一 · 技能看板</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>判定及证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 需求</td>
+<td>四个必填项齐全，见确认单</td>
+</tr>
+<tr>
+<td>02 品牌</td>
+<td>已读 A、B，未用内部报告</td>
+</tr>
+<tr>
+<td>03 意图</td>
+<td>室内选购，来自编辑设定，未实测搜索量或全量 SERP</td>
+</tr>
+<tr>
+<td>04 方案</td>
+<td>八项策略和三个候选，见新版记录</td>
+</tr>
+<tr>
+<td>05 确认</td>
+<td>测试执行者选标题并确认 v5，未跳过，待客户签发</td>
+</tr>
+<tr>
+<td>06 证据</td>
+<td>写前限定两款资料，写后九条回指</td>
+</tr>
+<tr>
+<td>07 搜索摘要</td>
+<td>已批 H1 不变，独立 Meta 复算</td>
+</tr>
+<tr>
+<td>08 骨架</td>
+<td>四节 650 词预算，逐节见上</td>
+</tr>
+<tr>
+<td>09 正文</td>
+<td>模型初稿经统稿和编辑，不保留重复结尾</td>
+</tr>
+<tr>
+<td>10 链接与图片</td>
+<td>两条产品页，图片不适用</td>
+</tr>
+<tr>
+<td>11 质量</td>
+<td>见下方逐项核对和评分</td>
+</tr>
+<tr>
+<td>12 交付</td>
+<td>读者稿、ZIP 和本文合计覆盖十项</td>
+</tr>
+<tr>
+<td>13 回归</td>
+<td>同宽误判样例保存到项目，候选规则待人工批准</td>
+</tr>
+</tbody></table></div>
+<p>五个关卡依次为需求齐备、公开资料可读、模拟批准、数值重核、发布待签发。应用验收只确认可以下载。</p>
+<p>14 条规则逐项记录</p>
+<ol>
+<li>先批后写，流程为测试代行，未获得真实品牌签发。</li>
+<li>A/B 逐规格读取，未擅自推广到全系列。</li>
+<li>九条说法逐项核对，假设标明。</li>
+<li>区分厂商数据、编辑假设和建议。</li>
+<li>两页已读，无不可读资料冒充来源。</li>
+<li>两个完整 URL 与资料一致。</li>
+<li>§1 先答，关键词只在自然位置使用。</li>
+<li>无排名、流量、精选展示承诺。</li>
+<li>只使用下列内部权重。</li>
+<li>表格、正文、链接和收尾均核对禁写项。</li>
+<li>不写测试、障碍能力保证和充电指导。</li>
+<li>保持选购博客，不加入商品购买控件。</li>
+<li>结构与下载一致性已测。</li>
+<li>不将未测搜索需求或版本号写作事实。</li>
+</ol>
+<p>十件交付物对应 01 需求概要、02 候选与 Meta、03 HTML 导航、04 正文、05 来源链接、06 图片不适用、07 内部评分、08 下表、09 C01–C09、10 本地验收待签发。</p>
+<h3 id="new5">内部评分与 CORE-EEAT</h3>
+<p>暂定 92/100，仅限本样稿。意图 18/20，缺独立搜索需求样本。证据 24/25，只核厂家公布规格，无独立测量。覆盖 18/20，未实测弯道。结构 14/15，准备清单为段落。链接 10/10，两页核读且四锚可跳。品牌可读性 8/10，产品全称偏长，语气基于公开材料拟定。分数不决定发布。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>写前要求</th>
+<th>终稿依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>室内适配</td>
+<td>§1 按长度选，宽度打平</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>开头直答</td>
+<td>首句给短车位选择</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>初次购买</td>
+<td>RTR、轴距和离地术语解释</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>具体收尾</td>
+<td>末段在纸条标两个车长</td>
+</tr>
+<tr>
+<td>O01</td>
+<td>正确层级</td>
+<td>1 H1、4 H2，无跳级</td>
+</tr>
+<tr>
+<td>O02</td>
+<td>快速决策</td>
+<td>首段含 45 mm 差异，不另列重复速览</td>
+</tr>
+<tr>
+<td>O06</td>
+<td>短段</td>
+<td>14 段，41–52 词</td>
+</tr>
+<tr>
+<td>O09</td>
+<td>实际增量</td>
+<td>居中余量和超出车位分别计算</td>
+</tr>
+<tr>
+<td>R01</td>
+<td>数值可核</td>
+<td>九条记录，单位 mm</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>来源可读</td>
+<td>表后两条 FMS 规格链接</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>不越界</td>
+<td>限定静态尺寸，未保证转弯</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>实体准确</td>
+<td>§1 两个完整无刷型号</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>问题答全</td>
+<td>§2 门宽、§3 模板、§4 电池</td>
+</tr>
+<tr>
+<td>O08</td>
+<td>导航可达</td>
+<td>四个锚点在两种宽度逐一跳转</td>
+</tr>
+<tr>
+<td>O10</td>
+<td>比较易读</td>
+<td>行列转置为三列五行数据</td>
+</tr>
+<tr>
+<td>E07</td>
+<td>可执行</td>
+<td>两张模板各标尺寸并说明方向</td>
+</tr>
+</tbody></table></div>
+<h3 id="new6">防错测试</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>十件逐项定位，图示不适用</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>解压后只发现一个 H1</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>四个目标一一对应，1366 和 390 px 均点击</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>52/49/144，分别为 H1、搜索标题、摘要</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>只算 P 内正文，97+182+220+138=637</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>两款限定、九条依据，未外推安全性能</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>两条官网 URL 与品牌记录逐字匹配且可读</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>明确不使用配图</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>按六项权重扣分，不自动签发</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>16 个编号保留，写前与写后分列</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>编辑设问未当用户提问，无 FAQ 承诺</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>确认先于大纲，标题未改；代行审核不等于客户同意</td>
+</tr>
+</tbody></table></div>
+<h2 id="new7">SOP 二 · 第 7–9 步与文案</h2>
+<h3 id="new8">方案、摘要、骨架和正文的 33 个小步</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B1 · 收齐输入</td>
+<td>已读主词、版本与目标读者</td>
+</tr>
+<tr>
+<td>B2 · 拆关键词</td>
+<td>以 FCX24 vs FCX18 为主词，其他词分节</td>
+</tr>
+<tr>
+<td>B3 · 出 3–5 个候选</td>
+<td>三个候选分别聚焦场地、门宽、模板</td>
+</tr>
+<tr>
+<td>B4 · 实算字符数</td>
+<td>52、51、50，按原文含空格</td>
+</tr>
+<tr>
+<td>B5 · 标主词位置</td>
+<td>均从第 1 位开始</td>
+</tr>
+<tr>
+<td>B6 · 查标题红线</td>
+<td>无测试、保证或排名称谓</td>
+</tr>
+<tr>
+<td>B7 · 选 1 个推荐</td>
+<td>T1 覆盖最全</td>
+</tr>
+<tr>
+<td>B8 · 写进确认单，一起批</td>
+<td>随八项策略在 v5 确认，测试代行</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7.1 · 取已批标题</td>
+<td>复用 T1</td>
+</tr>
+<tr>
+<td>7.2 · 最终复核</td>
+<td>H1 为 52 字符，题文对应</td>
+</tr>
+<tr>
+<td>7.3 · 对证据</td>
+<td>只比较无刷 S 型号</td>
+</tr>
+<tr>
+<td>7.4 · 定 Meta Title</td>
+<td>49 字符，区别于 H1</td>
+</tr>
+<tr>
+<td>7.5 · 定 Meta Description</td>
+<td>144 字符，说明对比方法</td>
+</tr>
+<tr>
+<td>7.6 · 给 slug（可选）</td>
+<td>仅建议 fcx24-vs-fcx18，未建站</td>
+</tr>
+<tr>
+<td>7.7 · 交接第 8 步</td>
+<td>四节均承接场地适配</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8.1 · 锁定文章任务</td>
+<td>室内选购博客</td>
+</tr>
+<tr>
+<td>8.2 · 证据倒推章节</td>
+<td>从 A/B 静态数据倒推</td>
+</tr>
+<tr>
+<td>8.3 · 搭问题阶梯</td>
+<td>选择、计算、模板、准备</td>
+</tr>
+<tr>
+<td>8.4 · 定 H1 与层级</td>
+<td>1 H1 和 4 H2</td>
+</tr>
+<tr>
+<td>8.5 · 选模块</td>
+<td>对比表、目录、链接，FAQ 不适用</td>
+</tr>
+<tr>
+<td>8.6 · 分字数</td>
+<td>90+230+180+150 预算 650</td>
+</tr>
+<tr>
+<td>8.7 · 关键词映射</td>
+<td>主词首段，次词见 §1、§3</td>
+</tr>
+<tr>
+<td>8.8 · 规划内外链</td>
+<td>仅两个核实网址</td>
+</tr>
+<tr>
+<td>8.9 · 规划图片和 CTA</td>
+<td>不配图，CTA 为标出两段车长</td>
+</tr>
+<tr>
+<td>8.10 · 对照确认单检查</td>
+<td>车型、尺寸、条件、清单和禁写项已对照</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9.1 · 写前确认</td>
+<td>方案 v5 与品牌依据在前，客户签发另计</td>
+</tr>
+<tr>
+<td>9.2 · 先写开头直答</td>
+<td>首段 48 词，开门见山</td>
+</tr>
+<tr>
+<td>9.3 · 写要点速览（可选）</td>
+<td>省略独立速览，避免重复</td>
+</tr>
+<tr>
+<td>9.4 · 按大纲逐节写</td>
+<td>四节分别作答、解释、实算或给步骤</td>
+</tr>
+<tr>
+<td>9.5 · 加链接与引用</td>
+<td>对比表后接两款规格</td>
+</tr>
+<tr>
+<td>9.6 · 写 FAQ 和结尾</td>
+<td>不虚构 FAQ，收尾给一个动作</td>
+</tr>
+<tr>
+<td>9.7 · 处理不确定</td>
+<td>删除实测暗示和通过保证</td>
+</tr>
+<tr>
+<td>9.8 · 起草后自检</td>
+<td>按 22 项复查，详见下表</td>
+</tr>
+</tbody></table></div>
+<h3 id="s1">27 条文案规则</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H1</td>
+<td>唯一 H1，含主词</td>
+</tr>
+<tr>
+<td>标题候选与已选标题</td>
+<td>3 个方案，实际长度与推荐理由见前表</td>
+</tr>
+<tr>
+<td>Meta Title</td>
+<td>49 字符</td>
+</tr>
+<tr>
+<td>Meta Description</td>
+<td>144 字符</td>
+</tr>
+<tr>
+<td>Slug</td>
+<td>三词短名，未发布</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开头</td>
+<td>48 词，前 100 词含主词</td>
+</tr>
+<tr>
+<td>H2 / H3</td>
+<td>4 个 H2，无需 H3</td>
+</tr>
+<tr>
+<td>段落</td>
+<td>每段 41–52 词、2–4 句</td>
+</tr>
+<tr>
+<td>句子</td>
+<td>平均 15.2 词</td>
+</tr>
+<tr>
+<td>列表与表格</td>
+<td>五维表带表头，准备项用段落呈现</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>不适用，无用户追问样本</td>
+</tr>
+<tr>
+<td>结论与 CTA</td>
+<td>一个主行动，纸条标尺</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主词落点</td>
+<td>H1、首段、搜索标题和建议 slug</td>
+</tr>
+<tr>
+<td>次词分工</td>
+<td>indoor RC crawler 在 §1，另两词在 §3</td>
+</tr>
+<tr>
+<td>语义变体</td>
+<td>使用 gate、parking space、footprint 等语境表达</td>
+</tr>
+<tr>
+<td>实体名</td>
+<td>全名与简写首次对应，未泛化为系列结论</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内链</td>
+<td>两条站内产品链接，分别 4、3 个英文词</td>
+</tr>
+<tr>
+<td>外链</td>
+<td>无额外外链，厂商原始规格页在表后</td>
+</tr>
+<tr>
+<td>图片 alt</td>
+<td>无图片，不适用</td>
+</tr>
+<tr>
+<td>目录与锚点</td>
+<td>四个唯一锚点已点击</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重要说法</td>
+<td>九条原文片段在核验区，与读者稿分离</td>
+</tr>
+<tr>
+<td>数字与范围</td>
+<td>mm 与示例条件逐项列明</td>
+</tr>
+<tr>
+<td>比较与最高级</td>
+<td>同宽平局，不制造优胜</td>
+</tr>
+<tr>
+<td>亲历与证言</td>
+<td>无虚假亲历</td>
+</tr>
+<tr>
+<td>品牌与商业</td>
+<td>只给核实的两款，不加促销</td>
+</tr>
+<tr>
+<td>语气与可读性</td>
+<td>第二人称，解释 RTR 与 wheelbase</td>
+</tr>
+<tr>
+<td>结果承诺</td>
+<td>无 SEO 或展示结果承诺</td>
+</tr>
+</tbody></table></div>
+<h3 id="s2">写前、写中、写后 22 项</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>终稿观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>写前 · 确认单已批准，关键字段和已选标题没改</td>
+<td>v5 批准后 H1 未改，测试代行</td>
+</tr>
+<tr>
+<td>写前 · 主词、次词、变体、问题词清单已确认</td>
+<td>主词、次词、编辑问题记录在新版文件</td>
+</tr>
+<tr>
+<td>写前 · 说法与证据表覆盖所有高风险说法</td>
+<td>A/B 与 C01–09 有对应</td>
+</tr>
+<tr>
+<td>写前 · 大纲完成覆盖检查</td>
+<td>四节无漏项</td>
+</tr>
+<tr>
+<td>写前 · 确认单含 3–5 个标题候选 + 推荐 + 已选标题，字符数已实算</td>
+<td>三个标题与理由见上</td>
+</tr>
+<tr>
+<td>写前 · 第 7 步没有重新生成标题候选；标题改动只有获批的轻微文案修改</td>
+<td>Meta 不重新选主标题</td>
+</tr>
+<tr>
+<td>写前 · 内链候选都来自已给清单 / 网站地图 / 已核实页面</td>
+<td>仅 A/B</td>
+</tr>
+<tr>
+<td>写中 · 开头 40–80 英文词，第一句答主问题，主词在前 100 词内</td>
+<td>48 词，主词在首段</td>
+</tr>
+<tr>
+<td>写中 · 每个 H2 的第一句先回答本节标题</td>
+<td>四个小标题第一段均先答</td>
+</tr>
+<tr>
+<td>写中 · 重要事实句后带 [Cxx] 或 [待核实]</td>
+<td>工作记录单独绑定，未在正文逐句插入标签</td>
+</tr>
+<tr>
+<td>写中 · 全文只有 1 个 H1，H2 / H3 不跳级</td>
+<td>1 个 H1，4 个 H2</td>
+</tr>
+<tr>
+<td>写中 · 关键词按落点表出现，不硬塞，无密度目标</td>
+<td>次词已补，不按密度填充</td>
+</tr>
+<tr>
+<td>写中 · 内链、外链、图片位置按计划，无编造网址</td>
+<td>两页已读，无图</td>
+</tr>
+<tr>
+<td>写后 · 「必须写到」全覆盖，「不能写」0 命中</td>
+<td>五项规格、纸模板、购买前准备齐全，禁写未命中</td>
+</tr>
+<tr>
+<td>写后 · 无编造数字、测试、客户评价、奖项、引用</td>
+<td>无虚构测试或数据</td>
+</tr>
+<tr>
+<td>写后 · 所有链接有核验状态，未核实有标注</td>
+<td>两条 URL 均核读</td>
+</tr>
+<tr>
+<td>写后 · FAQ 来自真实问题，答案第一句直答</td>
+<td>不适用，未收集真实提问</td>
+</tr>
+<tr>
+<td>写后 · 语气、人称按品牌资料，全篇一致</td>
+<td>第二人称美式英语，品牌语气待签发</td>
+</tr>
+<tr>
+<td>写后 · 套话、程度副词、AI 腔已按清单扫一遍</td>
+<td>禁用表达逐项核对，见下</td>
+</tr>
+<tr>
+<td>写后 · Meta Title / Description 字符数与最终文本一致</td>
+<td>49 和 144</td>
+</tr>
+<tr>
+<td>写后 · 正文字数只算正文，并写明统计方法</td>
+<td>空白分词，637</td>
+</tr>
+<tr>
+<td>写后 · 待核实 / 待补链接 / 待补图清单已列给下一步</td>
+<td>无待补图链；待客户审定，未核实全站覆盖</td>
+</tr>
+</tbody></table></div>
+<h3 id="s3">禁用表达和交接</h3>
+<p>15 项复查依次为开场套话、重要性套话、引导套话、总结套话、颠覆性评价、程度副词、冗长因果、成对堆词、泛读者开场、无据最高级、伪造亲测、空锚文本、单句重复主词、永久性能保证、多问题标题。终稿均未见。具体参数、来源和拟定措辞需随产品版本变化复查。</p>
+<p>交接字段包括可编辑方案与已选标题、搜索摘要、四节骨架、读者稿和九条核验。终稿无需补图或补链接。待确认项为真实品牌签发、站点 slug 及发布排期。测试不包含真实搜索流量、现场试车或独立用户调研。</p>
+<p>参照文件为 2026-12-25 的《seo-article-writing 技能 SOP 看板 通俗版》及《SEO文章写作 第7-9步执行细则与文案规范》。</p>
+<hr><a href="逐项验收.md">Markdown 原稿 ↗</a></article></main></body></html>

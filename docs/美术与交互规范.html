@@ -1,0 +1,431 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美术与交互规范 · Inkflow</title><style>*{box-sizing:border-box}html{scroll-padding-top:94px}body{margin:0;background:#fffff9;color:#241e20;font:16px/1.88 Arial,"Microsoft Yahei",sans-serif}a{color:#a4300c;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}header{display:flex;align-items:center;gap:26px;padding:0 5%;height:72px;background:#fffff9;position:sticky;top:0;border-bottom:1px solid #241e2026;font-size:14px;z-index:1}.brand{font:600 27px/1.2 "Noto Serif SC","Source Han Serif SC","思源宋体","Songti SC",SimSun,serif;letter-spacing:-.035em;color:#241e20}em{font-style:normal;font-family:Arial;color:#fe3c01;font-weight:900;letter-spacing:-1px}small{margin-right:auto;color:#645c58}.open{background:#241e20;color:#fffff9;padding:6px 14px;border-radius:5px}main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:6%;width:min(90%,1420px);margin:42px auto 100px}aside{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;border-right:1px solid #241e2026;padding-right:15px;scrollbar-width:thin}aside a{display:block;color:#241e20;line-height:1.6;margin-top:16px;font-size:14px;font-weight:bold}aside .t3{margin-top:6px;font-size:12px;color:#655f59;font-weight:400}aside a:hover{color:#b42e08}article{max-width:1050px;overflow-wrap:anywhere}h1,h2,h3{font-family:"Noto Serif SC","Source Han Serif SC","思源宋体","Songti SC",SimSun,serif;font-style:normal;font-synthesis:none;font-weight:500;line-height:1.4;letter-spacing:normal;color:#241e20;text-shadow:none;text-wrap:pretty;overflow-wrap:anywhere}h1{font-size:clamp(28px,2.6vw,38px);margin:16px 0 30px}h2{font-size:clamp(22px,1.8vw,26px);font-weight:600;padding-top:28px;border-top:1px solid #241e2026;margin:60px 0 22px}h3{margin:36px 0 12px;font-size:20px;font-weight:600}.cap,aside strong{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#b42e08}p{margin:14px 0}li{margin:10px 0}ul,ol{padding-left:1.4em}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.78;min-width:570px}td,th{padding:12px;vertical-align:top;text-align:left;border-bottom:1px solid #dcdad5}th{background:#241e20;color:#fffff9;white-space:nowrap}td:first-child{min-width:86px;font-weight:600}tr:nth-child(even){background:#f7f6f0}tr:hover{background:#ffeae3}i{width:18px;height:18px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:7px;border:1px solid #241e2030}img{width:100%;border-radius:8px;border:1px solid #241e2026;display:block;margin:24px auto}.phone{max-width:345px}hr{border:0;border-top:1px solid #241e2026;margin:46px 0 22px}
+@media(max-width:920px){main{display:block;margin-top:22px}aside{position:static;max-height:172px;border:1px solid #241e2026;padding:10px 16px;margin-bottom:30px}header{gap:12px;font-size:12px;height:60px;justify-content:space-between}small{display:none}.brand{font-size:20px}.open{padding:6px}article{font-size:15px}h1{font-size:26px}h3{font-size:20px}}@media print{header,aside,.cap{display:none}main{display:block;width:100%;margin:0}article,table{font-size:10pt}table{min-width:0}h2,h3{break-after:avoid}tr,img{break-inside:avoid}img{max-height:17cm;object-fit:contain}th{background:white;color:black}.table{overflow:visible}}
+ article{overflow-wrap:anywhere}em{font-style:normal}table{font-size:14px}th{white-space:nowrap}</style></head><body><header><a class="brand" href="index.html"><em>///</em> Inkflow</a><small>V1.10　/　美术与交互规范</small><a href="产品需求文档.html">产品需求文档 ↗</a><a class="open" href="英文Blog验收/逐项验收.html">英文验收 ↗</a></header><main><aside><a class="t2" href="#v110">1.10 · 富文本与生成状态</a><strong>目录</strong><a class="t2" href="#controls">全站交互规范</a><a class="t2" href="#brand13">品牌资料与导航</a><a class="t2" href="#library12">工具与表单</a><a class="t2" href="#pages12">页面编辑与对照</a><a class="t2" href="#ui1">1.1 界面改进</a><a class="t2" href="#ui2">设置</a><a class="t2" href="#ui3">首页与横幅</a><a class="t2" href="界面验收1.1/index.html">验收截图</a><a class="t2" href="#workflow">0.9 关键词标签</a><a class="t2" href="#new1">0.9 控件与图标</a><a class="t2" href="#s1">01 视觉方向与来源</a><a class="t2" href="#s2">02 色彩与主题</a><a class="t2" href="#s3">03 字体和内容密度</a><a class="t2" href="#s4">04 布局、间距与断点</a><a class="t2" href="#s5">05 组件与交互规则</a><a class="t2" href="#s6">06 重点页面标注</a><a class="t3" href="#s7">确认方案与标题</a><a class="t3" href="#s8">连接模型</a><a class="t3" href="#s9">用量与费用</a><a class="t3" href="#s10">资料、队列与交付</a><a class="t2" href="#s11">07 动效、键盘和异常</a><a class="t2" href="#s12">07A 批量生产页面规范</a><a class="t2" href="#s13">08 设计验收清单</a><a class="t2" href="#s14">09 应用中的新增工作区</a><a class="t3" href="#s15">证据台账</a><a class="t3" href="#s16">用量与限额</a><a class="t3" href="#s17">表单与下拉框</a></aside><article><div class="cap">Inkflow / 1.10</div><h1>SEO 写作工作台｜美术与交互规范</h1><h2 id="v110">1.10 · 富文本与生成状态</h2><p>Blog 与页面共用格式按钮。局部重新生成和复制常驻文本框页眉，窄屏自然换行。表格保留行列控制。只读稿件与已锁定章节隐藏修改动作。正文链接使用主题强调色和下划线，双击弹出带原地址的编辑框。关闭弹窗恢复焦点与选区。</p><p>局部重新生成弹窗显示范围、原文、可选要求和模型名称。请求期间禁用确认按钮，进度条结束后展示建议稿和替换操作。失败后保留原文和改写要求，允许重试。页面整稿生成时，视口下方显示进度，长表单无需滚回顶部。</p><p>七步导航可用键盘聚焦并回到已到达的步骤。当前步骤突出显示，已完成步骤显示对勾，待解锁步骤禁用。桌面写作侧栏保持吸顶，在 Chromium 中使用 7 px 圆角滚动条，两端留白，隐藏箭头。保留键盘和滚轮操作。窄屏侧栏随页面排版。</p>
+<h2 id="controls">全站 · 确认框、滚动条与行内引用</h2><p><strong>操作确认</strong>　使用工作台原生 dialog 组件和当前主题。简短确认框宽 460 px，最大宽度 92vw，高度不超过 88vh，圆角 12 px。顶部左侧为宋体操作标题，右侧为关闭按钮。正文说明将影响的内容。底部右对齐，取消在左，具体动作在右，两者间隔 12 px。窄屏按钮等宽。</p><p><strong>取消与返回</strong>　删除、冻结、覆盖人工编辑、迁移和放弃修改前应确认。默认焦点落在取消。关闭按钮、Esc 和取消均只关闭最上层，保留上层表单的输入、选择及滚动位置。添加链接时恢复原选区。应用内不用浏览器的 confirm 或 prompt。</p><p><strong>模型与权限</strong>　连接测试、品牌报告、文件识别、页面生成和核查由用户点击相应操作发起，不再弹出模型名称或计费提醒。模型选择保留在操作设置中，预算和用量在费用页查看。文章的内容确认、资料授权和异常阻断保留。仅限本地或已撤销的资料不得外发。</p><p><strong>滚动与拉伸</strong>　滚动轨道透明，沿用所在容器的底色。桌面滚动条占宽 10 px，圆头滑块可见宽度 6 px，不显示上下箭头。滑块在输入框两端各留 6 px，在弹窗两端各留 13 px，避开边框圆角。多行输入框隐藏右下角斜纹，保留原有拖拽区域。强制色彩模式使用系统控件。</p><p><strong>输入与操作间距</strong>　纵向排列时，字段和下方操作按钮之间留 16 px。说明色块和下一字段留 14 px。同行控件使用布局间距，窄屏可换行，不让按钮贴住输入框边线。</p><p><strong>行内引用</strong>　正文中的方括号网址显示为圆角来源标签，使用站点首字母和域名。长域名省略，悬停可查看完整网址，点击在新标签页打开。连续来源显示首个来源和 +N，其余可展开和收起。保留原网址、顺序和标点，正文编辑与存档不写入界面组件。普通方括号文字保持原样。</p><p><a href="预览图/界面优化-确认框.png">确认框</a> · <a href="预览图/界面优化-滚动与拉伸.png">滚动与拉伸</a> · <a href="预览图/界面优化-存档与间距.png">存档与间距</a> · <a href="预览图/界面优化-来源标签.png">来源标签</a> · <a href="预览图/界面优化-移动端引用.png">移动端引用</a></p><h2 id="brand13">1.3 · 品牌资料与导航</h2><p>品牌官网放在首行，左侧预留 46 像素的标志位，右侧提供重新识别。识别状态在字段下方就地反馈。无图时使用品牌首字，识别失败仍可编辑。更换官网只清除未改写的建议，过期响应不得覆盖新输入。</p><p>导入按钮与品牌资料标签同行，格式、容量或追加结果放在文本区下方。品牌定位独立可编辑。页面资料先展示品牌版本、官网与定位，再放页面类型和目标网址。小屏下按钮换行，长网址允许断行。</p><p>子页在标题上方放置统一的返回按钮，步骤内提供上一步。设置二级弹窗关闭或按 Esc 回到原分类。返回前对未保存的页面和文章确认，取消时保持原输入。</p><h2 id="library12">1.2 · 工具与表单</h2><p>首页工具使用无图素色底、细描边、线性图标和右箭头。旧版光轨图仅供历史对照。品牌行右侧箭头随展开翻转，文件选择框保留原生焦点与键盘操作，显示文件名或数量。</p><p>小屏稿件标题独占一行，状态和编辑、删除按钮分列。图标提供可访问名称与悬停提示，删除时用稿名二次确认。</p><h2 id="pages12">1.2 · 页面编辑与对照</h2><p>来源周次与目标页面并排，主词用浅色强调，辅助词用中性色，源行明细默认收起。排期日期与采用按钮分开。步骤、草稿状态和保存入口沿用统一位置。</p><p>功能板块采用原生复选与整行点击，关闭后隐藏字段且保留本次编辑。审核时桌面依次排列字段、原文与建议，窄屏按同一顺序纵向展开。</p><p><a href="界面验收1.2/index.html">查看两轮验收记录和截图 ↗</a></p><h2 id="model-settings">1.1 · 模型与强度控件</h2><p>模型写作设置面板显示当前设置对象、思考状态和项目用量。弹窗顶部可搜索模型，模式与强度并排，窄屏按表单断点换行。跟随服务商、关闭或只有一个档位时禁用强度下拉，旁边说明可用能力。模型不支持关闭时隐藏该选项。搜索无结果禁用保存。离线时显示仅限设置的提示。</p><h2 id="ui1">1.1 · 稿件进度与表单</h2><p>七个等宽页签以勾号、编号和 3 px 底线区分已完成、当前及待办。600 px 及以下只展示标记，完整名称留给读屏和当前步骤标题。正文操作栏贴编辑区下沿，窄屏允许换行。</p><p>复选框和单选圆点为 18 px，点选整行有效。候选标题与字符数分行。下拉保留系统键盘行为，强化展开箭头和焦点。章节和人工核验使用 6 px 进度条与真实计数。强制色彩模式回退系统控件。</p><h2 id="ui2">1.1 · 设置面板</h2><p>右上齿轮保留在窄屏顶栏，图标具备可访问名称与悬停提示。三段切换条用按下状态和底色标识分类，列表主名称与辅助信息分行，箭头独立成列。四项数量等宽排列，长文件名折行。</p><h2 id="ui3">1.1 · 历史横幅</h2><p>横幅保留在原目录，已从工作台移除。</p><h2 id="workflow">0.9 关键词标签</h2>
+<p>标签使用浅强调底、强调色字与细描边。完整英文词组同属一个标签，长词可折行。右上角圆形叉号使用 13 px 线性图标、20 px 鼠标目标和 24 px 触屏目标，使用“删除 + 标签内容”无障碍名称。点击标签文字回到原字段，回车、失焦和删除后保留清晰焦点。多行批量区域最高 215 px，可滚动。搜索框清空后立即恢复结果。</p>
+<p><a href="%E8%8B%B1%E6%96%87Blog%E9%AA%8C%E6%94%B6/%E6%8E%A7%E4%BB%B6.png">桌面标签与下拉菜单</a> · <a href="%E8%8B%B1%E6%96%87Blog%E9%AA%8C%E6%94%B6/%E6%89%8B%E6%9C%BA.png">窄屏深色主题</a></p>
+<h2 id="new1">0.9 控件与图标</h2>
+<p>导航、工作流、质检动作和字段使用同一组 24 × 24 线性 SVG，圆角端点，1.7 线宽。导航图标 17 px，字段与步骤 16 px。装饰图标隐藏于辅助技术，保留可见文字。当前导航底线与当前步骤底色同时配合标签，已完成用勾号。</p>
+<p>选择器高 44 px、圆角 9 px，菜单圆角 13 px、内边距 6 px。选项最小高度 44 px，类型与执行模式增加 12 px 次行说明。悬停用浅底，选中用强调色、勾号和底色，键盘焦点用 2 px 实线。浅、深色均沿用现有色板。窄屏语言单列，类型与模式同行，保留发送按钮。保留原生 select 键盘操作，不支持自定义菜单的浏览器使用系统列表。</p>
+<p><strong>v0.7 · UnifyGTM 风格适配</strong>　为需要反复核对标题、型号、引文和成本的个人作者设计。首页第一眼看到写作入口，进入稿件后优先看到文章与判断依据。Inkflow 和三笔斜线为预览暂用标识，可替换。浅色为建议首访主题，深色覆盖同一套操作。</p>
+<p><a href="index.html">打开工作台</a>　<a href="%E4%BA%A7%E5%93%81%E9%9C%80%E6%B1%82%E6%96%87%E6%A1%A3.html">查看产品文档</a></p>
+<h2 id="s1">01 视觉方向与来源</h2>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/01-%E5%B7%A5%E4%BD%9C%E5%8F%B0.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/01-%E5%B7%A5%E4%BD%9C%E5%8F%B0.png" alt="浅色工作台" loading="lazy" class=""></a></p>
+<p><strong>首页构图。</strong> 首页标题“从一个关键词，开始创作。”整句使用思源宋体正体，字重均一，跟随主题正文色。下方横向长曝光街景托住不透明输入框。标题描述动作，摄影提供速度感，输入区保持静止。下半屏直接进入待办，避免用大面积统计数字挤掉文章。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>审美板依据</th>
+<th>沿用</th>
+<th>适配到工作台</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>index.html 的纸色、墨色、信号红和字体对照</td>
+<td>暖白、深墨、衬线展示、无衬线交互、细边界</td>
+<td>小字使用更深的动作色，弱化面板装饰</td>
+</tr>
+<tr>
+<td>home-sections.html 的首页实拍</td>
+<td>左对齐标题、长曝光图与悬浮输入</td>
+<td>使用原创静帧。输入真实可编辑，不把演示文字写入用户需求，不模拟点击</td>
+</tr>
+<tr>
+<td>首页的故事条与产品窗口</td>
+<td>左侧阶段线、稳定的内容框、当前项高亮</td>
+<td>用户主动选步骤，保留未保存内容，工作流不自动轮播</td>
+</tr>
+<tr>
+<td>solutions-bdr.html 的固定视窗</td>
+<td>左侧问题与右侧关键内容并读</td>
+<td>审稿时证据随选段更新，长清单可滚动，不用滚动触发确认</td>
+</tr>
+<tr>
+<td>参考板的暗色区块</td>
+<td>温暖深色底、纸白浮层、有限的暖红</td>
+<td>扩展出完整深色主题，摄影不反相，正文区静态无纹理</td>
+</tr>
+</tbody></table></div>
+<p><strong>资源说明。</strong> 摄影为本次生成的 2172 × 724 原创静帧，已内嵌到预览 HTML。背景按装饰图处理，不承担文字信息。参考板中的网站截图、标志和字体文件均未复制进产品预览。禁止把示例人群照片当成用户采访或品牌案例。</p>
+<h2 id="s2">02 色彩与主题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>浅色</th>
+<th>深色</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>--paper</td>
+<td><i style="background:#FFFFF9"></i>#FFFFF9</td>
+<td><i style="background:#1B1718"></i>#1B1718</td>
+<td>全页背景、输入区、导航底</td>
+</tr>
+<tr>
+<td>--ink</td>
+<td><i style="background:#241E20"></i>#241E20</td>
+<td><i style="background:#FFFAF1"></i>#FFFAF1</td>
+<td>标题、正文、实心主按钮底</td>
+</tr>
+<tr>
+<td>--red</td>
+<td><i style="background:#FE3C01"></i>#FE3C01</td>
+<td><i style="background:#FF673C"></i>#FF673C</td>
+<td>活动标线、进度和标志</td>
+</tr>
+<tr>
+<td>--action</td>
+<td><i style="background:#B42E08"></i>#B42E08</td>
+<td><i style="background:#FF906C"></i>#FF906C</td>
+<td>当前项、小字链接、焦点和警示文字</td>
+</tr>
+<tr>
+<td>--tint</td>
+<td><i style="background:#FFEAE3"></i>#FFEAE3</td>
+<td><i style="background:#48251E"></i>#48251E</td>
+<td>已选标题、局部提示底</td>
+</tr>
+<tr>
+<td>--card</td>
+<td><i style="background:#FFFEFA"></i>#FFFEFA</td>
+<td><i style="background:#251F20"></i>#251F20</td>
+<td>面板、悬浮菜单</td>
+</tr>
+<tr>
+<td>--soft</td>
+<td><i style="background:#F6F5EF"></i>#F6F5EF</td>
+<td><i style="background:#30292A"></i>#30292A</td>
+<td>轻量图标底、列表悬停、辅助区域</td>
+</tr>
+<tr>
+<td>--sub</td>
+<td><i style="background:#5E5754"></i>#5E5754</td>
+<td><i style="background:#C4B9B2"></i>#C4B9B2</td>
+<td>说明、时间、项目等次级信息</td>
+</tr>
+<tr>
+<td>--ok</td>
+<td><i style="background:#276749"></i>#276749</td>
+<td><i style="background:#90D3AC"></i>#90D3AC</td>
+<td>已处理、可继续的检查结果</td>
+</tr>
+<tr>
+<td>--line</td>
+<td><i style="background:#D5D0CA"></i>#D5D0CA</td>
+<td><i style="background:#FFFAF12F"></i>#FFFAF12F</td>
+<td>装饰分隔、表格细线</td>
+</tr>
+<tr>
+<td>--control</td>
+<td><i style="background:#847D78"></i>#847D78</td>
+<td><i style="background:#958982"></i>#958982</td>
+<td>输入框和下拉框常态边界</td>
+</tr>
+<tr>
+<td>--placeholder</td>
+<td><i style="background:#69625F"></i>#69625F</td>
+<td><i style="background:#BCB0AA"></i>#BCB0AA</td>
+<td>占位文字</td>
+</tr>
+</tbody></table></div>
+<p>使用面积以纸色、墨色为主。信号红用于标志、进度和当前项标线，浅色小字使用 --action。正文目标对比度 4.5:1，大字和关键图形 3:1。勾选、禁止、冲突均有文字与图形。控件轮廓承担识别作用时使用更强边线。不要依靠低透明细线单独识别输入范围。</p>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/02-%E6%B7%B1%E8%89%B2%E5%B7%A5%E4%BD%9C%E5%8F%B0.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/02-%E6%B7%B1%E8%89%B2%E5%B7%A5%E4%BD%9C%E5%8F%B0.png" alt="深色工作台" loading="lazy" class=""></a></p>
+<p>深色主题使用亮纸面按钮配深字，保留红色操作提示与暖棕摄影。切换时不重新挂载编辑器、触发保存或启动生成；正式应用记住偏好。读者导出的页面单独设定。静态预览刷新后恢复浅色。</p>
+<h2 id="s3">03 字体和内容密度</h2>
+<p><strong>标题字体。</strong> 首页、内页、编辑区、弹窗、两份阅读版文档的 H1–H3 统一使用思源宋体。中英文和数字共用同一字体栈，优先使用可变字重的 Noto Serif SC，其次使用 Source Han Serif SC。预览读取本机字体，未安装时依次回退到本机思源宋体中文名、Songti SC、SimSun 和系统衬线字体。标题采用自然字距。常规按钮、列表行和表单延续无衬线字体。</p>
+<p><strong>标题限制。</strong> 整句只使用 --ink，浅色为 #241E20，深色为 #FFFAF1。禁止斜体、人工倾斜、局部换色、晕光、文字阴影和描边。层级由字号、字重和留白区分。长标题按语义自然换行，禁止强行压缩字宽。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>示例</th>
+<th>排版检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从一个关键词，开始创作。</td>
+<td>“关键词”与前后文字同色、同字重、同字形，桌面端一行展示</td>
+</tr>
+<tr>
+<td>新手如何选择第一辆 RC 攀爬车？</td>
+<td>RC 使用相同的正体字族，长标题完整可读</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>字号 / 行高</th>
+<th>字重与细节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首页标题</td>
+<td>桌面 clamp(32px,3.35vw,48px) / 1.35</td>
+<td>500，正体，整句单色</td>
+</tr>
+<tr>
+<td>内页 H1</td>
+<td>clamp(28px,2.6vw,38px) / 1.4，手机 26px</td>
+<td>500，保留完整标题</td>
+</tr>
+<tr>
+<td>模块标题</td>
+<td>22–26px / 1.4</td>
+<td>600，分隔不同操作任务</td>
+</tr>
+<tr>
+<td>面板标题</td>
+<td>20px / 1.4</td>
+<td>600，紧随可操作内容</td>
+</tr>
+<tr>
+<td>正文编辑</td>
+<td>18px / 1.85</td>
+<td>400，建议中文每行 32–42 字，英文每行约 65–80 字符</td>
+</tr>
+<tr>
+<td>需求输入</td>
+<td>17px / 1.6</td>
+<td>窄屏 15–16px；占位文案不作为已填内容</td>
+</tr>
+<tr>
+<td>导航与操作</td>
+<td>14px / 1.6</td>
+<td>500；主按钮动词在前，避免用笼统的“确定”</td>
+</tr>
+<tr>
+<td>表格与状态</td>
+<td>标题 16px，状态 13px，次行 12px</td>
+<td>时间和计价数字使用等宽数字，金额保留币种</td>
+</tr>
+<tr>
+<td>英文栏目提示</td>
+<td>11–12px / 1.5</td>
+<td>600，大写字距 0.12em，仅在方向明确时使用</td>
+</tr>
+</tbody></table></div>
+<p>连续英文、模型 ID、URL 可在必要位置换行，完整值可复制。字符统计按最终字符串计算。标签允许随语言伸长，危险操作说明不可只靠悬停查看。禁用与缺少数据分开显示，金额未知显示“待核”，明确零费用才能写 ¥0.00。</p>
+<h2 id="s4">04 布局、间距与断点</h2>
+<ul>
+<li>桌面主容器宽 min(88vw, 1280px)，1440 窗口左右各约 86px。导航 76px，主标题上 36px，下 22px。摄影框高 clamp(284px,23vw,370px)，圆角 8px。主体以人物左右分布的构图承接居中白框。</li>
+<li>输入卡宽 min(66%,820px)，圆角 13px，内边距上 20、左右 22、下 16px。输入至少两行，工具靠左，圆形发送键固定在右下。输入框获得焦点后外框可见，内容自动增高到限定高度后内部滚动。</li>
+<li>间距以 4px 为基准，常用 4、8、12、16、20、24、32、44、64px。标题下优先留白，表格内部紧凑。浮层阴影只用于菜单、输入框和对话框。正文面板以 1px 线框和 10px 圆角区分。</li>
+<li>单篇工作区为阶段导航 184px、弹性编辑区、右证据栏约 29%，列距 22px。编辑区优先获得宽度。阶段与证据允许固定在视口上沿，内容过长时保证每个操作可滚动到达。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>视口</th>
+<th>布局</th>
+<th>操作规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1121px 以上</td>
+<td>完整导航，单篇三栏</td>
+<td>项目、状态、时间及动作并列</td>
+</tr>
+<tr>
+<td>941–1120px</td>
+<td>容器宽 92%，阶段 155px，辅助栏 255px</td>
+<td>收起列表重复项目列，保留状态和主操作</td>
+</tr>
+<tr>
+<td>721–940px</td>
+<td>主菜单折叠，阶段变横向可滚动列表</td>
+<td>正文和证据并排，当前步骤自动进入可视区</td>
+</tr>
+<tr>
+<td>720px 及以下</td>
+<td>容器宽 91%，66px 顶栏，单列，首页标题 clamp(22px,6.25vw,30px)</td>
+<td>快捷方式两列，条目分两行，证据在主文下方或单独展开</td>
+</tr>
+<tr>
+<td>320px 极窄</td>
+<td>项目移至标题上方，附件可收为图标</td>
+<td>保持可访问名称，表格局部水平滚动，页面不横移</td>
+</tr>
+</tbody></table></div>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/06-%E6%89%8B%E6%9C%BA%E5%B7%A5%E4%BD%9C%E5%8F%B0.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/06-%E6%89%8B%E6%9C%BA%E5%B7%A5%E4%BD%9C%E5%8F%B0.png" alt="手机工作台" loading="lazy" class="phone"></a></p>
+<h2 id="s5">05 组件与交互规则</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>外观、动作与状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顶栏</td>
+<td>左为暂用字标，中央是导航，右为主题、设置和批量导入。下拉有箭头，当前组用动作色。Esc 或点击外部关闭</td>
+</tr>
+<tr>
+<td>主次按钮</td>
+<td>主按钮 40px 高、左右 16px、圆角 5px，实心墨底；次按钮同高描边。一次只推荐一个主要动作，旁边保留返回或取消</td>
+</tr>
+<tr>
+<td>输入与选择</td>
+<td>独立标签、单位、示例、即时错误。错误贴近字段，提交失败时保留原值并定位第一处；Key 遮罩且不可回读</td>
+</tr>
+<tr>
+<td>选项与标签页</td>
+<td>已选标题用单选、浅红底、细红框。推荐仅作说明。活动页签含红色下划线和计数，切换不触发任务</td>
+</tr>
+<tr>
+<td>文章行</td>
+<td>左侧类型图标约 40px，标题和主词上下排。右侧项目、状态、时间和下一步动作。宽屏行高约 82px</td>
+</tr>
+<tr>
+<td>表格选择</td>
+<td>全选注明当前页或全部筛选结果。冲突行禁用并给出原因，批量操作条显示可执行及排除数</td>
+</tr>
+<tr>
+<td>任务状态</td>
+<td>排队用时钟，运行给出阶段，待人工显示具体动作，错误定位原因，受理未知提示费用风险，已完成标明范围</td>
+</tr>
+<tr>
+<td>证据面板</td>
+<td>顶部说法 ID、原句、核验状态；中部来源名、版本、摘录、页码；底部限定、补证、删除与回到原句</td>
+</tr>
+<tr>
+<td>编辑器</td>
+<td>H1 与已选标题同步，H2 右侧有锁定动作。差异提供原文与建议并排、窄屏逐段展开。锁定仍显示冲突提示</td>
+</tr>
+<tr>
+<td>预算进度</td>
+<td>上方写已用、预留、上限、币种；细条仅辅助阅读。达到上限显示原因与调整入口，不清除待核费用</td>
+</tr>
+<tr>
+<td>弹窗</td>
+<td>建议宽 560px，最大 92vw，高至 88vh。含动作对象、数量、版本、影响和明确返回。危险动作不默认聚焦</td>
+</tr>
+<tr>
+<td>提示</td>
+<td>轻反馈短暂出现，权限和费用异常留在页内。所有阻断提示都给下一步，不能只出现错误编号</td>
+</tr>
+</tbody></table></div>
+<h2 id="s6">06 重点页面标注</h2>
+<h3 id="s7">确认方案与标题</h3>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/03-%E5%86%99%E4%BD%9C%E7%A1%AE%E8%AE%A4%E5%8D%95.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/03-%E5%86%99%E4%BD%9C%E7%A1%AE%E8%AE%A4%E5%8D%95.png" alt="确认单" loading="lazy" class=""></a></p>
+<p>左栏当前步骤以红线标记，主栏先放意图摘要和八项策略，再放标题及依据。每项独立显示字符数、主词位置及角度。主按钮写“确认方案与标题”。编辑候选后重新计算且原批准失效。右栏持续显示篇幅、执行模式、模型组合和阻断原因。正式界面需提供独立例外入口并说明范围。</p>
+<h3 id="s8">连接模型</h3>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/05-%E6%A8%A1%E5%9E%8B%E8%BF%9E%E6%8E%A5.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/05-%E6%A8%A1%E5%9E%8B%E8%BF%9E%E6%8E%A5.png" alt="模型连接" loading="lazy" class=""></a></p>
+<p>普通配置只给一个 Key 输入位置。旁边列出接收方名称和识别结果，完整列表可按用途筛选。模型可见与能力已验证用不同文字。未知接收方、目录缺页和未授权要呈现不同提示。禁止将真实密钥写进静态预览或截图。</p>
+<h3 id="s9">用量与费用</h3>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/04-%E7%94%A8%E9%87%8F%E4%B8%8E%E8%B4%B9%E7%94%A8.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/04-%E7%94%A8%E9%87%8F%E4%B8%8E%E8%B4%B9%E7%94%A8.png" alt="费用页" loading="lazy" class=""></a></p>
+<p>先展示已结、未结预留、剩余额度三项可相互核对的数字，再展示月上限和阶段明细。费用页才将金额作为大字。切换币种、时间与项目后，表头和明细同时更新。剩余额度不足时提供调整预算或缩减范围入口。</p>
+<h3 id="s10">资料、队列与交付</h3>
+<p>资料按类型、用途、读取状态和版本组织。优先显示来源定位及限制。队列以列表呈现，选中范围必须清晰。验收页分读者与内部两种预览，内部的模型和证据记录不得混入文章。跨页操作保持同一文章版本与回到原列表的路径。</p>
+<h2 id="s11">07 动效、键盘和异常</h2>
+<ul>
+<li>普通悬停和颜色过渡 150–180ms，菜单进出 160ms，面板出现 200–240ms。仅改变透明度和小幅位移，减弱动态偏好下直接呈现。统计数字不滚动，工作状态以实际事件更新。</li>
+<li>输入区禁用自动打字、演示光标和抢焦点动画。标题保持静态。正文和审校页禁止移动摄影背景。切换主题只更新颜色，编辑选区和焦点保持。</li>
+<li>Tab 顺序为全局导航、当前页操作、主区、辅助区。Enter 或空格启动按钮，方向键选择单选项，Esc 关闭浮层，焦点回到触发控件。焦点轮廓 2px，外扩 3px。触屏建议命中区至少 44px。</li>
+<li>首次空白给出创建动作；加载保持原布局；访问失败说明未读取；任务中断显示最后成功步骤；预算限制说明占用和可用；请求状态未知显示“先核对，再决定是否重试”。</li>
+<li>跨接收方变更在连接页说明。批量确认、放宽授权和回退规则时说明具体影响。用户取消时保留已填内容。任何确认不能依靠计时器。</li>
+</ul>
+<h2 id="s12">07A 批量生产页面规范</h2>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/07-%E6%89%B9%E9%87%8F%E7%94%9F%E4%BA%A7.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/07-%E6%89%B9%E9%87%8F%E7%94%9F%E4%BA%A7.png" alt="批量生产开发版" loading="lazy" class=""></a></p>
+<p>上图为本地应用导入测试选题后的实际界面。以下为正式产品目标。第 01 至 06 节截图取自 v0.6 静态预览，不代表实时运行数据。批量工作区沿用单色思源宋体、正体和自然字距。页面内不放摄影背景。优先显示下一步、阻断原因和当前范围。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>界面</th>
+<th>首屏与列序</th>
+<th>动作和状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>导入</td>
+<td>来源、批次名、公共字段、原行号、主词、类型、篇幅、语言、提示</td>
+<td>切换来源清空旧选择。错误在原行，警告可勾选。空输入显示格式例子</td>
+</tr>
+<tr>
+<td>批次列表</td>
+<td>筛选、选中数、阶段动作、文章行</td>
+<td>表头全选注明范围。无匹配显示清除筛选。原值与未生成建议分栏，禁止虚构标题</td>
+</tr>
+<tr>
+<td>写作确认</td>
+<td>当前版本、八项策略、候选与已选、来源</td>
+<td>未保存不允许按旧版批准。冲突保留输入，显示重新载入入口</td>
+</tr>
+<tr>
+<td>运行确认</td>
+<td>文章数量、处理范围、需要授权的资料</td>
+<td>主按钮写明执行动作，取消保持选择。用量和预算在费用页查看</td>
+</tr>
+<tr>
+<td>生产队列</td>
+<td>受阻原因、进度、最近结果和动作</td>
+<td>等待、已发、失败、未知分别显示。未知项指明可能重复收费</td>
+</tr>
+<tr>
+<td>终稿</td>
+<td>版本、标题、可读正文、验收状态</td>
+<td>已验收才可选为交付项。修改后显示需再验收，下载不触发发布</td>
+</tr>
+</tbody></table></div>
+<p>桌面目标列宽依次为选择 40、主词与标题 260、批次 136、类型与篇幅 150、阶段 132、版本 80、操作 122，合计 920px。长文本换行，次要信息可在下一行。小于 940px 把批次与版本收进副行，手机改为单列，复选框、标题、状态、主动作都可见。资料列表同样先筛后分页，返回保留页码和滚动。键盘按筛选、勾选、行动、详情的顺序导航，弹窗关闭回到触发控件。弱色提示辅以明确文字。</p>
+<h2 id="s13">08 设计验收清单</h2>
+<ol>
+<li>分别在浅色、深色、320 / 390 / 980 / 1440px 和 200% 缩放下检查首页、表格、确认单、证据、弹窗及设置。仅局部区域允许横滚。</li>
+<li>用长标题、中英混排、长模型名、超长 URL、五位数批次和未知费用检查截断、单位和对齐。复制完整值时不带省略号。</li>
+<li>用键盘打开菜单、选候选、查看证据、返回原段。验证失焦、Esc、屏幕阅读器名称、错误朗读与减弱动态。</li>
+<li>测试无数据、读取中、部分失败、过期、禁用、冲突和已确认。移除颜色后仍可识别动作与状态。</li>
+<li>深浅切换后核对输入、选区、位置、弹窗、阶段和筛选。验证读者 HTML 不继承工作台暗色或批注。</li>
+<li>在浏览器的实际渲染字体面板检查首页、文章页和弹窗的标题。确认使用 Source Han Serif SC 或 Noto Serif SC，字形为正体，无文字阴影和变形。切换主题后整句颜色一致。</li>
+<li>对照正式应用检查数据与操作，原型截图只供构图、密度和路径评审。交付的 HTML 不代表全部无障碍与业务测试已经执行。</li>
+</ol>
+<h2 id="s14">09 应用中的新增工作区</h2>
+<p>以下配图来自本地应用，内容为合成测试数据。主菜单保留工作台、文章库、批量生产、生产队列和模型连接。其余入口放入「更多工具」。窄屏使用菜单按钮。标题沿用思源宋体或 Noto Serif SC 正体，字重 500，字号 28–38px，整句同色，无斜体、描边、晕光或文字阴影。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>工作区</th>
+<th>第一眼需要读到</th>
+<th>交互细节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目与资产</td>
+<td>品牌、站点、当前项目</td>
+<td>左侧切换，右侧查重。显示命中原因和检查边界。恢复明确标作独立副本</td>
+</tr>
+<tr>
+<td>知识库与研究</td>
+<td>版本、日期、用途、外发范围</td>
+<td>先比较再确认。来源正文按需展开，失败与未观测直接写明。报告摘录入库再次核对权限</td>
+</tr>
+<tr>
+<td>证据台账</td>
+<td>稿件标题、说法、核验状态、原文</td>
+<td>状态提供文字和筛选，点说法定位原稿，返回保留列表。原文与来源并列阅读</td>
+</tr>
+<tr>
+<td>用量与限额</td>
+<td>已结与估算、预留、待核笔数</td>
+<td>配置与价表分栏，写明元、分及 Token 单位。未定价使用待核，避免显示为零</td>
+</tr>
+<tr>
+<td>模型调度</td>
+<td>组合、项目覆盖、备用</td>
+<td>模型分工在调度页设置，需要临时切换时展开高级选项</td>
+</tr>
+<tr>
+<td>技能与反馈</td>
+<td>生效版本和候选状态</td>
+<td>差异与样例折叠查看，回归失败无启用动作，回退前说明适用范围</td>
+</tr>
+</tbody></table></div>
+<h3 id="s15">证据台账</h3>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/08-%E8%AF%81%E6%8D%AE%E5%8F%B0%E8%B4%A6.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/08-%E8%AF%81%E6%8D%AE%E5%8F%B0%E8%B4%A6.png" alt="开发版证据台账" loading="lazy" class=""></a></p>
+<h3 id="s16">用量与限额</h3>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/09-%E7%94%A8%E9%87%8F%E4%B8%8E%E9%99%90%E9%A2%9D.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/09-%E7%94%A8%E9%87%8F%E4%B8%8E%E9%99%90%E9%A2%9D.png" alt="开发版用量与限额" loading="lazy" class=""></a></p>
+<h3 id="s17">表单与下拉框</h3>
+<p>文章类型、执行模式、批次、状态、搜索均有常驻标签。常态边框 1px，聚焦轮廓 2px，选项高度至少 42px。支持自定义选择器的浏览器采用主题色与选中勾，其他浏览器保留系统菜单和键盘交互。状态按创作阶段及队列状态分组。星号表示必填，失焦后仍保留常态边框。错误显示在字段下方，首次提交聚焦第一个缺项。旧文的识别依据和返回入口放在新表单上方。</p>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/10-%E6%96%87%E7%AB%A0%E5%BA%93%E7%AD%9B%E9%80%89.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/10-%E6%96%87%E7%AB%A0%E5%BA%93%E7%AD%9B%E9%80%89.png" alt="文章库状态分组" loading="lazy" class=""></a></p>
+<p><a class="image" href="%E9%A2%84%E8%A7%88%E5%9B%BE/11-%E6%89%8B%E6%9C%BA%E7%BC%BA%E9%A1%B9%E6%8F%90%E7%A4%BA.png"><img src="%E9%A2%84%E8%A7%88%E5%9B%BE/11-%E6%89%8B%E6%9C%BA%E7%BC%BA%E9%A1%B9%E6%8F%90%E7%A4%BA.png" alt="手机新建文章错误定位" loading="lazy" class="phone"></a></p>
+<hr><a href="美术与交互规范.md">Markdown 原稿 ↗</a></article></main></body></html>
