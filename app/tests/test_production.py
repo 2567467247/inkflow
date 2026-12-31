@@ -1,9 +1,9 @@
 import unittest
 import test_flow
-from core.store import Workspace
-from core.models import apply_result, prompt
-from core.reader import render
-from core.page_copy import generate_page
+from core.storage.store import Workspace
+from core.ai.models import apply_result, prompt
+from core.content.reader import render
+from core.content.page_copy import generate_page
 
 class Production(unittest.TestCase):
     def test_atomic_full(self):
@@ -46,7 +46,7 @@ class Production(unittest.TestCase):
         with self.assertRaises(ValueError):generate_page(w,dict(x,consent=True))
 
     def test_plans(self):
-        from core.archive import page_records
+        from core.storage.archive import page_records
         w=Workspace(':memory:')
         self.addCleanup(w.db.close)
         self.addCleanup(w.pool.shutdown)
@@ -60,7 +60,7 @@ class Production(unittest.TestCase):
         self.assertEqual(page_records(w,dict(x,op='plans')),[saved])
 
     def test_daily_pages(self):
-        from core.archive import page_records
+        from core.storage.archive import page_records
         w=Workspace(':memory:')
         self.addCleanup(w.db.close)
         self.addCleanup(w.pool.shutdown)

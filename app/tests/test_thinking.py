@@ -3,9 +3,9 @@ import json
 import unittest
 from unittest.mock import patch
 import test_flow as prior
-from core.models import FLASH_ALIAS, FLASH_IDS, Gateway, generation_options
-from core.replies import InvalidReply,parse_reply
-from core.store import Workspace
+from core.ai.models import FLASH_ALIAS, FLASH_IDS, Gateway, generation_options
+from core.ai.replies import InvalidReply,parse_reply
+from core.storage.store import Workspace
 
 
 class Thinking(unittest.TestCase):
@@ -122,7 +122,7 @@ class Thinking(unittest.TestCase):
                 options(model,level)
 
     def test_model_scoping_and_fallback(self):
-        from core.models import Rejected
+        from core.ai.models import Rejected
         self.w.gateway.models.extend(['glm-5.4','kimi-k2.6','hy3'])
         self.w.gateway.valid.update(self.w.gateway.models)
         def write(m,v,r,status=200):

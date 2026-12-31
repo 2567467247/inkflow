@@ -3,8 +3,8 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 import test_flow as prior
-from core.models import Gateway, FLASH_ALIAS, FLASH_IDS
-from core.replies import InvalidReply, parse_reply
+from core.ai.models import Gateway, FLASH_ALIAS, FLASH_IDS
+from core.ai.replies import InvalidReply, parse_reply
 
 
 def completion(content,reason='stop',**kw):

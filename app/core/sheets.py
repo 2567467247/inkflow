@@ -5,7 +5,8 @@ import zipfile
 from xml.etree import ElementTree as ET
 
 
-def parse_xlsx(data,weekly=False,planning=False):
+def parse_xlsx(data,weekly=False,planning=False, sheet=None, names_only=False):
+    allow_cached = sheet is not None
     def xml(name):
         raw=z.read(name)
         if b'\0' in raw or b'<!DOCTYPE' in raw or b'<!ENTITY' in raw:
@@ -22,7 +23,13 @@ def parse_xlsx(data,weekly=False,planning=False):
         sheets=xml('xl/workbook.xml').findall('.//{*}sheet')
         if not sheets:
             raise ValueError('工作簿没有工作表')
-        if weekly or planning:
+        if names_only:
+            return [s.get('name','') for s in sheets]
+        if sheet is not None:
+            sheets = [s for s in sheets if s.get('name')==sheet]
+            if not sheets:
+                raise ValueError('工作表不存在')
+        elif weekly or planning:
             named=[sh for sh in sheets if re.fullmatch(r'(?:week\s*\d+|第?\s*\d+\s*周)',sh.get('name','').strip(),re.I)]
             sheets=named or (sheets[:1] if planning else sheets)
             if len(sheets)>60:
@@ -51,7 +58,7 @@ def parse_xlsx(data,weekly=False,planning=False):
                         col=col*26+ord(letter)-64
                     if col>80:
                         raise ValueError('请仅保留所需列（最多 80 列）')
-                    if c.find('{*}f') is not None:
+                    if c.find('{*}f') is not None and (not allow_cached or c.find('{*}v') is None):
                         raise ValueError(f'第 {num} 行含公式，请先粘贴为值')
                     v=c.findtext('{*}v','')
                     if c.get('t')=='s':

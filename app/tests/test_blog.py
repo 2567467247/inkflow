@@ -1,10 +1,10 @@
 """Regression cases from the public FMS comparison. No API credentials or remote calls."""
 import unittest
 import test_flow  # sets the application import path
-from core.models import apply_result, prompt
-from core.reader import render
-from core.catalog import quality, defaults
-from core.store import new_article, edit
+from core.ai.models import apply_result, prompt
+from core.content.reader import render
+from core.storage.catalog import quality, defaults
+from core.storage.store import new_article, edit
 
 
 class EnglishBlog(unittest.TestCase):

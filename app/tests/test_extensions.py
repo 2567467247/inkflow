@@ -7,8 +7,8 @@ import unittest
 from unittest.mock import patch
 import test_flow as prior
 from test_flow import ROW, BRIEF, fake, ref
-from core.models import Gateway, Rejected, Unknown
-from core.research import extract
+from core.ai.models import Gateway, Rejected, Unknown
+from core.research.web import extract
 
 
 class Extensions(unittest.TestCase):
@@ -48,7 +48,7 @@ class Extensions(unittest.TestCase):
     def test_collection_source(self):
         request={'url':'https://example.org/collections/a','device':'mobile'}
         self.assertTrue(self.call('state')['collectionReads'])
-        with patch('core.research.public_get',return_value=b'<h1>Cars</h1>') as get:
+        with patch('core.research.web.public_get',return_value=b'<h1>Cars</h1>') as get:
             self.assertEqual(self.call('collection-source',request)['html'],'<h1>Cars</h1>')
             self.assertIn('Mobile',get.call_args.kwargs['agent'])
             self.call('collection-source',dict(request,device='desktop'))
@@ -132,7 +132,7 @@ class Extensions(unittest.TestCase):
             if 'search.test' in url:
                 return b'{"results":[{"url":"https://ok.test/a"}]}'
             return b'<h1>hello</h1>'
-        with patch.dict(os.environ,INKFLOW_SEARCH='https://search.test/',INKFLOW_SEARCH_COST='3'),patch('core.research.public_get',side_effect=read) as remote:
+        with patch.dict(os.environ,INKFLOW_SEARCH='https://search.test/',INKFLOW_SEARCH_COST='3'),patch('core.research.web.public_get',side_effect=read) as remote:
             self.manage('research',400,mode='指定来源',**{**base,'consent':False})
             for mode in ('导入报告','本地'):
                 r=self.manage('research',mode=mode,text='old',date='2025-02',**base)
@@ -316,7 +316,7 @@ class Extensions(unittest.TestCase):
             self.assertEqual(remote.call_count,2)
 
     def test_research_report_reuse(self):
-        with patch('core.research.public_get',side_effect=[b'<h1>Guide</h1><p>What is an RC?</p>',b'<h1>FAQ</h1>']) as read:
+        with patch('core.research.web.public_get',side_effect=[b'<h1>Guide</h1><p>What is an RC?</p>',b'<h1>FAQ</h1>']) as read:
             r=self.manage('research',mode='指定来源',query='rc',consent=True,urls=['https://a.test','https://b.test'])
             self.assertEqual(r['gaps'],['What is an RC?'])
             self.assertEqual(r['pages'][0]['mentions'],1)
@@ -335,7 +335,7 @@ class Extensions(unittest.TestCase):
 
 
     def test_service_choice_and_secret_scope(self):
-        from core.models import TOKENHUB_ENV
+        from core.ai.models import TOKENHUB_ENV
         import secrets
         value=secrets.token_hex(16)
         with patch.dict(os.environ,{TOKENHUB_ENV:value}),patch.object(Gateway,'request',autospec=True,side_effect=fake) as remote:

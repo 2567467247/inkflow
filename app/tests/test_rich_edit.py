@@ -3,12 +3,12 @@ import unittest
 import zipfile
 from xml.etree import ElementTree as ET
 import test_flow
-from core.models import apply_result
-from core.reader import render
-from core.catalog import defaults, section_text
-from core.store import Workspace, new_article, edit
-from core.rewrite import rewrite
-from core.word_export import word_document, W
+from core.ai.models import apply_result
+from core.content.reader import render
+from core.storage.catalog import defaults, section_text
+from core.storage.store import Workspace, new_article, edit
+from core.content.rewrite import rewrite
+from core.content.word_export import word_document, W
 
 
 class RichEditing(unittest.TestCase):

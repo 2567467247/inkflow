@@ -3,10 +3,10 @@ import unittest
 import io
 import zipfile
 import test_flow as prior
-from core.models import prompt, apply_result
-from core.reader import extras, render
-from core.store import Workspace
-from core.catalog import audit
+from core.ai.models import prompt, apply_result
+from core.content.reader import extras, render
+from core.storage.store import Workspace
+from core.storage.catalog import audit
 
 
 class Workflow(unittest.TestCase):

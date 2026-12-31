@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
-from core.planning import action, read_books
-from core.store import Workspace
+from core.research.planning import action, read_books
+from core.storage.store import Workspace
 
 
 class Planning(unittest.TestCase):
@@ -73,7 +73,7 @@ class Planning(unittest.TestCase):
             ['/planes','Which glider?','0','0','another:1'],['/planes','Which color?','','',''],
             ['javascript:alert(1)','x']]),
             dict(name='Week 2',rows=[['关键词','Target URLs','优先级'],['glider','https://example.org/planes','P0']])]
-        with patch('core.planning.parse_xlsx',return_value=tabs):
+        with patch('core.research.planning.parse_xlsx',return_value=tabs):
             data=read_books([('example.xlsx',b'')],'https://example.org')
         p,=data['pages']
         self.assertEqual(data['skipped'],2)

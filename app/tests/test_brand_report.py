@@ -4,7 +4,7 @@ import threading
 import unittest
 import test_flow
 from server import serve
-from core.brand_report import KEYS
+from core.brand.brand_report import KEYS
 
 
 class Reports(unittest.TestCase):
@@ -90,7 +90,7 @@ class Reports(unittest.TestCase):
         def answer(model,body):
             calls.append(body)
             data=json.loads(body[body.index('{"schema":'):])
-            return {k:{f:'Sample [识别确认]' for f in fields} for k,fields in data['schema'].items()}
+            return {k:{f:'Sample [Supplemental material]. [待确认]' for f in fields} for k,fields in data['schema'].items()}
         self.w.gateway.generate=answer
         req=dict(self.new,model='fixture',epoch=self.w.epoch)
         self.act(req,400)
@@ -101,6 +101,8 @@ class Reports(unittest.TestCase):
         self.assertEqual(len(calls),1)
         self.assertNotIn('secret',calls[0])
         self.assertIn('Sample',s['report']['sections']['brandVoice']['plain'])
+        self.assertIn('brandVoice',s['report']['pending'])
+        self.assertNotRegex(s['report']['sections']['brandVoice']['html'],r'Supplemental|\[待确认\]')
         self.act(self.base(s,op='edit',input='A different tone'))
         before=self.call('state')
         self.w.gateway.generate=lambda model,body:{'brandVoice':{}}

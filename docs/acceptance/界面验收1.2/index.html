@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inkflow 1.2 · 页面生产与文章库</title>
+<style>body{max-width:1060px;margin:48px auto;padding:0 5%;background:#fffff9;color:#241e20;font:16px/1.8 Arial,"Microsoft YaHei",sans-serif}h1,h2{font-family:"Noto Serif SC",SimSun,serif;line-height:1.4}a,small{color:#a4300c}a{margin-right:20px}img{max-width:100%;display:block;margin:16px auto;border-radius:10px;border:1px solid #d5d0ca}section{border-top:1px solid #d5d0ca;margin:32px 0}li{margin-bottom:9px}code{overflow-wrap:anywhere}summary{cursor:pointer}</style>
+<main><small>INKFLOW　/　1.2</small><h1>页面生产与文章库</h1>
+<a href="../../product/产品需求文档.html#weekly12">产品需求</a><a href="../../product/美术与交互规范.html#library12">美术与交互</a>
+<h2>从每周清单到页面规范</h2>
+<p>输入为《FMS核心关键词和提示词优化每周清单》。依据《每周产出-网站站点地图&amp;规范-FMS》及其内嵌表的原文、建议、插入位置与待确认事项设计审核对照。应用读取周表，站点规范作为设计依据。原文、商品状态和答案由编辑核实。</p>
+<ol><li>在「页面生产」导入周表。实测 Week 1–7 每周两个目标页，共 14 页。来源周序与日历日期分开，避免把历史 Week 7 误排到本年第七周。</li>
+<li>选 Week 7 的 RC Off-Road Truck。目标路径为 /collections/rc-off-road-truck。主词 rc off road trucks，辅助词 off road rc cars、4x4 rc truck、rc mud truck。现网排名可能落在产品页，仍以目标列为准。</li>
+<li>将四条提问用作待核问题，按实际在售商品和原有内容规划板块。核对防水表述、在售状态和原有问答，写明插入位置。核准前只做内部交接。</li>
+<li>下载页面规范 TXT 对照建议。批准后按字段导出 JSON，按站点适配 HTML 与结构化数据。页面发布后复查桌面、移动和内链，导出周记录。</li></ol>
+<section><h2>第一轮 · 稿件与工作台</h2><p>移除工具卡片与内页插画，重做展开行和文件标识。首次回归发现上传图标在脚本就绪前初始化，改为打开表单时创建。复测上传追加带行号的资料、历史稿改标题与章节、删除和刷新后恢复。另测项目范围、版本冲突和任务状态。</p></section>
+<section><h2>第二轮 · 页面生产</h2><p>按区块重新识别表头，解决目标网址列错位。调整空答案提示、独立内容页和可选板块。使用周表验证提问引入，模拟内容页完成审批、下载和双端复核。集合页验证退回、重复正文、复验、归档和重新导入。未连接生产网站或真实模型。</p>
+<p>通过 54 项 Python 测试及 8 组 Node 脚本。Chrome 检查 15 个页面的 8 档宽度。截图使用隔离数据，仅展示操作与布局。</p>
+<details><summary>复测方法</summary><p>独立 INKFLOW_HOME 和空闲测试端口，使用 INKFLOW_TEST_PORT 指向该实例。可将 INKFLOW_WEEKLY_FIXTURE 指向原周清单。Node 需能解析 playwright-core，使用本机 Chrome。运行 app/tests 目录下的 weekly、collections、collection-rules、manuscript、continuity、library、controls、desk 共八个 cjs 脚本。后端从项目根目录运行 <code>python -B -m unittest discover -s app/tests</code>。</p></details></section><section><h2>工作台工具 · 深色</h2><img alt="工作台工具 · 深色" src="quiet.png"></section><section><h2>展开品牌与资料上传</h2><img alt="展开品牌与资料上传" src="upload.png"></section><section><h2>文章库 · 360 px</h2><img alt="文章库 · 360 px" src="library.png"></section><section><h2>每周清单 · 目标网址与关键词</h2><img alt="每周清单 · 目标网址与关键词" src="weekly.png"></section><section><h2>内容页 · 板块开关</h2><img alt="内容页 · 板块开关" src="blocks.png"></section></main></html>

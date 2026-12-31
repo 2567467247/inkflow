@@ -13,8 +13,8 @@ import zipfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from server import serve
-from core.models import FIELDS, Gateway, Unknown
-from core.store import Workspace
+from core.ai.models import FIELDS, Gateway, Unknown
+from core.storage.store import Workspace
 
 ROW={'keyword':'选购指南','length':'1800–2200','language':'中文','kind':'教程','notes':'不对外显示的备注'}
 BRIEF={k:'测试内容' for k in FIELDS}

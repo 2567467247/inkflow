@@ -30,8 +30,11 @@ async function run(){
  }
  const rewrite=async box=>{
   await box.locator('[data-rewrite]').click()
+  assert.equal(await p.locator('.rewriteDialog .prose,.rewriteDialog small,.rewriteDialog strong').count(),0)
+  if(process.env.INKFLOW_PREVIEW)await p.locator('.rewriteDialog').screenshot({path:'../.scratch/rewrite-1.11.1.png'})
   await p.click('.rewriteDialog .primary')
   await p.waitForSelector('.rewriteDialog progress')
+  assert.equal(await p.locator('.rewriteDialog progress').getAttribute('value'),'30')
   await p.getByText('替换原文',{exact:true}).click()
   await p.waitForSelector('.rewriteDialog',{state:'detached'})
  }

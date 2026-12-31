@@ -1,6 +1,6 @@
 import unittest
 import test_flow as prior
-from core.store import Workspace
+from core.storage.store import Workspace
 
 class Recycle(unittest.TestCase):
     def test_project_versions_and_restore(self):

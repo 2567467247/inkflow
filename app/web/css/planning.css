@@ -1,0 +1,123 @@
+/* Shared surface and form rhythm. Keep native keyboard affordances. */
+:root{--surface-radius:12px;--field-radius:8px;--hairline:1px solid var(--line)}
+:where(main,dialog) :is(.panel,.kwCard,.kwStrip,.cpBox){border-radius:var(--surface-radius)}
+:where(main,dialog) :is(.btn,.primary,input:not([type=checkbox],[type=radio],[type=range]),textarea,select){border-radius:var(--field-radius)}
+:where(main,dialog) .actions{row-gap:10px}
+:where(main,dialog) .icon:hover{background:var(--soft);color:var(--action)}
+:where(main,dialog) :is(.actions,.group)>.field{min-width:0}
+:where(main,dialog) .fields>.field{align-content:start}
+:where(main,dialog) th{font-variant-numeric:tabular-nums}
+:where(main,dialog) summary:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.kw{padding:26px 0 64px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kw[aria-busy=true]{cursor:progress}
+.kw[aria-busy=true]::before{content:"正在处理…";position:fixed;bottom:26px;left:50%;transform:translateX(-50%);padding:10px 18px;background:var(--ink);color:var(--paper);z-index:8;border-radius:20px}
+.kw h1{font-size:30px;margin:4px 0}
+.kw h2{font-size:20px}
+.kw h3{font:600 14px var(--sans);margin:18px 0 4px}
+.kw .actions{gap:8px}
+.kw .group{justify-content:space-between;flex-wrap:wrap;gap:10px}
+.kw .kwHead,.kwTask,.kwColumn,.kwPick{display:flex;align-items:center;gap:10px}
+.kw .kwHead{justify-content:space-between;flex-wrap:wrap}
+.kwBack,.kwPlain,.kwPager{color:var(--sub);font-size:13px}
+.kwBack svg{width:15px}
+.kwCard,.kwStrip{min-width:0;background:var(--card);border:var(--hairline);padding:20px}
+.kw>.kwCard.stack:not(.kwMapping){max-width:850px;margin:22px auto;gap:20px;padding:clamp(16px,3vw,32px)}
+.kwTask{padding:14px 2px;border-bottom:var(--hairline)}
+.kwTask:last-child,.kwTable tbody tr:last-child td{border-bottom:0}
+.kwTask>button:first-child{flex:1;display:grid;justify-items:start;justify-content:start;gap:3px;text-align:left}
+.kwTask>span,.kwLevel{font-size:12px;color:var(--action);padding:3px 7px;background:var(--tint);border-radius:6px}
+.kwIntro{min-height:310px;display:flex;align-items:center;justify-content:center;gap:24px;flex-direction:column;text-align:center}
+.kwIntro>div>svg{width:30px;height:30px;color:var(--action)}
+.kwIntro h2{font-size:25px;margin:14px 0 8px}
+.kwSteps,.kwTabs{display:flex;align-items:center;gap:24px;border-bottom:var(--hairline);margin:18px 0;overflow-x:auto}
+.kwSteps button,.kwTabs button:not(.icon){padding:12px 0;white-space:nowrap;color:var(--sub);border-bottom:2px solid transparent}
+.kwSteps button[aria-current=step],.kwTabs button.active{color:var(--action);font-weight:600;border-bottom-color:currentColor}
+.kwSteps span{font-size:11px}
+.kwSteps button:disabled{cursor:default;opacity:.5}
+.kwFile{position:relative;display:grid;text-align:center;justify-items:center;background:var(--soft);padding:20px;gap:4px;border:1px dashed var(--control);border-radius:10px}
+.kwFile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.kwFile:focus-within{outline:2px solid var(--action)}
+.kwFile svg{color:var(--action);width:23px}
+.kwColumn{margin:9px 0}
+.kwColumn>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.kwColumn small,.kwTarget small,.kwTable small{display:block;margin-top:3px}
+.kwColumn select{width:43%}
+.kwTypes{display:flex;gap:8px;flex-wrap:wrap}
+.kwTypes label{display:flex;align-items:center;gap:8px;border:var(--hairline);padding:10px 14px;border-radius:9px;cursor:pointer}
+.kwTypes label:has(:checked){background:var(--tint);color:var(--action);border-color:var(--action)}
+#kwSearchSite{flex:1;min-width:160px}
+#kwSiteList{max-height:320px;overflow:auto}
+#kwSiteList label{padding:8px 0;border-bottom:var(--hairline)}
+.kwStrip{margin:14px 0;padding:12px 16px}
+.kwStrip input{width:155px}
+.kwBoard{display:grid;grid-template-columns:minmax(185px,20%) minmax(0,1fr) minmax(220px,24%);gap:14px;align-items:start}
+.kwBoard .kwCard{padding:16px}
+.kwBoard h2{font-size:17px}
+.kwBoard .kwPool h2{font:600 21px var(--sans);flex:1}
+#kwTargets{margin-top:10px;max-height:64vh;overflow:auto}
+#kwFind{margin-top:10px}
+.kwTarget{display:block;width:100%;text-align:left;padding:12px 10px;border-radius:7px;border-left:3px solid transparent}
+.kwTarget.active{border-color:var(--action);background:var(--tint)}
+.kwTarget:hover,.kwTable tr:hover{background:var(--soft)}
+.kwReason{font-size:13px;margin:9px 0}
+.kw .kwPool details{padding:6px 0;font-size:13px}
+.kw .kwPool details p{margin:8px 0}
+.kwTabs{margin:10px 0;gap:15px}
+.kwTabs .icon{margin-left:auto}
+.kwFilters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kwFilters :is(select,input){font-size:12px;min-height:36px;height:36px;padding:6px 9px;width:auto;min-width:0}
+.kwFilters select{max-width:135px}
+.kwFilters input{flex:1 1 142px}
+.kwScroll{overflow:auto;max-height:57vh}
+.kwTable{border-collapse:collapse;border:0;width:100%;font-size:13px}
+.kwTable th,.kwTable td{padding:10px 7px;text-align:left;border:0;border-bottom:var(--hairline);min-width:44px}
+.kwTable th{background:var(--soft);position:sticky;top:0;white-space:nowrap;color:var(--sub);font-size:12px;z-index:1}
+.kwTable button{display:block;min-width:120px;text-align:left;overflow-wrap:anywhere}
+.kwTable strong{font-weight:600;font-size:14px}
+.kwTable .isPicked{background:color-mix(in srgb,var(--tint) 35%,transparent)}
+.kw input[type=checkbox]{width:16px;height:16px;accent-color:var(--action);cursor:pointer;flex:none}
+.kwPager{margin-top:12px}
+.kwPick{padding-block:5px;font-size:13px}
+.kwPick span{flex:1}
+.kwPick .kwPlain{min-width:28px;font-size:11px}
+.kwPick .icon{width:26px;height:26px;min-width:26px;min-height:26px}
+.kwSelection>.field{margin:18px 0 12px;padding-top:12px;border-top:var(--hairline)}
+.kwSelection>.primary,.kwSelection>.btn{width:100%;margin-top:8px}
+.kwEmpty{padding:32px 10px;text-align:center;color:var(--sub)}
+@media(max-width:1100px){
+ .kwBoard{grid-template-columns:minmax(0,1fr) 240px}
+ .kwBoard>aside:first-child{grid-column:1/-1}
+ #kwTargets{display:flex;overflow:auto}
+ .kwTarget{min-width:170px;max-width:220px}
+}
+@media(max-width:760px){
+ .kwBoard{grid-template-columns:minmax(0,1fr)}
+ .kwCard,.kwBoard .kwCard{padding:12px}
+ .kwSteps{gap:16px}
+ .kwFilters input{flex-basis:100%}
+ .kwFilters select{flex:1;max-width:100%;padding:5px}
+ .kwTabs{gap:12px;font-size:13px}
+ .kwTask>span{display:none}
+ .kwStrip>.actions{width:100%;justify-content:space-between}
+ .kwStrip input{max-width:144px}
+ .kw h1{font-size:25px}
+ .kwTask .icon{width:32px;min-width:32px}
+}
+
+.kwBrand{display:flex;align-items:end;gap:8px}
+.kwBrand>.field{flex:1;min-width:0}
+.kwBrand .icon{height:44px}
+.kwStats,.kwRootGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kwStats,.kwBatch{background:var(--soft);border-radius:10px;padding:16px}
+.kwStats span{font-size:12px;color:var(--sub)}
+.kwStats b{display:block;font:600 25px var(--sans);color:var(--ink)}
+.kwRootGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.kwRootGrid h3{margin:0 0 12px}
+.kwRootGrid textarea{margin-bottom:8px}
+.kwTopics{max-height:262px;overflow:auto}
+.kwTopics details{padding:10px 6px;border-bottom:var(--hairline)}
+.kwTopics p,.kwBatch p{margin:10px 0}
+.kwBatch progress{width:100%;height:6px;accent-color:var(--action)}
+.kwBatch a{margin-left:auto;text-decoration:none}
+.kw [hidden]{display:none!important}
+@media(max-width:680px){.kwRootGrid{grid-template-columns:minmax(0,1fr)}.kwBatch a{margin-left:0}}

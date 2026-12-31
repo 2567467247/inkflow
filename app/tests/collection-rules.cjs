@@ -1,7 +1,7 @@
 
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const src=fs.readFileSync((process.env.INKFLOW_ROOT||'.')+'/app/web/page-rules.js','utf8')
+const src=fs.readFileSync((process.env.INKFLOW_ROOT||'.')+'/app/web/js/pages/page-rules.js','utf8')
 const start=src.indexOf('const pageRules=')
 const end=src.indexOf(' // Source inspection',start)
 assert(start>=0&&end>start)

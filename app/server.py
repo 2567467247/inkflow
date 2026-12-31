@@ -9,36 +9,26 @@ import csv
 import json
 import os
 import webbrowser
-from core.research import extract, collection_source, public_get
-from core.brands import preview
-from core.brand_report import report_action
-from core.store import Workspace, Unknown
+from core.research.web import extract, collection_source, public_get
+from core.brand.brands import preview
+from core.brand.brand_report import report_action
+from core.storage.store import Workspace, Unknown
 from core.sheets import parse_xlsx
 import base64
 import hashlib
-from core.reader import READER_STYLE
-from core import archive, publication, planning
-from core.rewrite import rewrite
-from core.word_export import word_document
-from core.page_copy import generate_page, local_weekly
+from core.content.reader import READER_STYLE
+from core.storage import archive
+from core.content import publication
+from core.research import planning, tasks
+from core.content.rewrite import rewrite
+from core.content.word_export import word_document
+from core.content.page_copy import generate_page, local_weekly
+from web_manifest import STATIC, WEB
 
 STYLE_HASH=base64.b64encode(hashlib.sha256(READER_STYLE.encode()).digest()).decode()
 
 DEFAULT_PORT=8766
-BUILD='1.11.0'
-WEB=Path(__file__).resolve().parent/'web'
-STATIC={'/brands.js':('brands.js','text/javascript; charset=utf-8'),'/navigation.js':('navigation.js','text/javascript; charset=utf-8'),'/features.js':('features.js','text/javascript; charset=utf-8'),'/features.css':('features.css','text/css'),'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),
-        '/style.css':('style.css','text/css'),'/street.png':('street.png','image/png')}
-
-
-for name in ('resume','publication','storage','boot','article-blocks','article-ui','page-rules','weekly','rich-copy','rich-actions','page-export','page-workflow','page-tags','page-desk','schedule'):
-    STATIC[f'/{name}.js']=(name+'.js','text/javascript; charset=utf-8')
-STATIC['/production.css']=('production.css','text/css; charset=utf-8')
-STATIC['/planning.js']=('planning.js','text/javascript; charset=utf-8')
-STATIC['/planning.css']=('planning.css','text/css; charset=utf-8')
-STATIC['/brand-report.js']=('brand-report.js','text/javascript; charset=utf-8')
-STATIC['/brand-report.css']=('brand-report.css','text/css; charset=utf-8')
-
+BUILD='1.12.0'
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
@@ -98,14 +88,15 @@ class Handler(BaseHTTPRequestHandler):
         w=self.server.workspace
         routes={'/api/word':lambda x:word_document(x['html']),'/api/rewrite':lambda x:rewrite(w,x),'/api/brand-report':lambda x:report_action(w,x,self.server.brand_fetch),
                 '/api/archive':lambda x:archive.info(self.server),'/api/pages':lambda x:archive.page_records(w,x),
-                '/api/planning':lambda x:planning.action(w,x),
+                '/api/planning':lambda x:planning.action(w,x) if x['op'] in ('load','save','confirm','import') else tasks.action(w,x),
                 '/api/migrate':self.migrate,'/api/address':lambda x:publication.address(w,x),
                 '/api/illustrate':lambda x:publication.illustrate(w,x),'/api/page-copy':lambda x:generate_page(w,x),'/api/local-weekly':local_weekly,'/api/brand-preview':lambda x:preview(x,self.server.brand_fetch),'/api/collection-source':collection_source,'/api/reader':w.reader,'/api/manage':w.manage,'/api/history':w.history,'/api/import':w.create,'/api/edit':w.update,'/api/action':w.action,
                 '/api/connect':w.connect,'/api/test':w.test,'/api/export':w.export}
         try:
             size=int(self.headers.get('Content-Length','0'))
-            if not 0<size<=(32_000_000 if self.path=='/api/pages' else 8_000_000):
-                raise ValueError('输入为空或超过 8 MB')
+            limit=32 if self.path in ('/api/pages','/api/planning') else 8
+            if not 0<size<=limit*1_000_000:
+                raise ValueError(f'输入为空或超过 {limit} MB')
             raw=self.rfile.read(size)
             if self.path=='/api/extract':
                 from urllib.parse import unquote
@@ -136,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path not in routes:
                 return self.reply({},404)
             value=routes[self.path](json.loads(raw))
+            if self.path=='/api/planning' and isinstance(value,bytes):
+                return self.reply(value,kind='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
             if self.path=='/api/word':
                 return self.reply(value,kind='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
             return self.reply(value,kind='application/zip' if isinstance(value,bytes) else 'application/json')

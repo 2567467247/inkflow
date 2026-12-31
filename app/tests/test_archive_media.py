@@ -5,8 +5,9 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 import test_flow as fixture
-from core import archive,publication
-from core.store import Workspace
+from core.storage import archive
+from core.content import publication
+from core.storage.store import Workspace
 
 class ArchiveTests(unittest.TestCase):
     def setUp(self):

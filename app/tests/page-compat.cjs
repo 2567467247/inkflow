@@ -59,8 +59,13 @@ async function run(){
   await p.route('**/api/page-copy',async route=>{
    const r=route.request().postDataJSON()
    calls.push(r)
+   if(!r.extract)await new Promise(resolve=>setTimeout(resolve,1300))
    await route.fulfill({json:r.extract?{items:[{text:'How to choose?',priority:'P1'}]}:
     {title:'Gear | Scale',meta:'Compare gear for your models and check compatibility before choosing an option.',
+     guide:'If you have never flown a fixed-wing RC plane, start with a high-wing trainer and a stabilization mode that you can turn off later.\nGive yourself space for landing.',
+     comparison:'Best for | Type | Controls\nFirst flight | Trainer | Self-leveling\nAerobatics | Sport | Manual',
+     quick:'Try a trainer; no in-sale SKU rows were supplied, so no model is named.',
+     reason:'No in-sale SKU rows; a model recommendation needs verified wingspan.',
      priorities:[{text:'gear',priority:'P0'},{text:'How to choose?',priority:'P2'}]}})
   })
   await p.reload()
@@ -70,8 +75,72 @@ async function run(){
   await click('step1')
   await p.setInputFiles('[data-import-tags=prompts]',{name:'prompts.txt',mimeType:'text/plain',buffer:Buffer.from('How to choose?')})
   await require('./decision.cjs')(p)
-  await click('step2')
+  await p.locator('[data-desk=step2]').first().click()
+  await p.waitForSelector('.generationOverlay progress[value="35"]')
+  await p.waitForFunction(()=>document.querySelector('.generationOverlay')?.textContent.includes('1 秒'))
   await field('title').waitFor()
+  assert.equal(await p.locator('.generationOverlay progress').getAttribute('value'),'100')
+  assert.match(await field('comparison').innerText(),/Self-leveling/)
+  assert.match(await field('guideBody').innerText(),/never flown/)
+  assert.equal(await field('guide').locator('.writeCell').innerText(),'How to choose')
+  assert.match(await field('catalogHeading').locator('..').innerText(),/H2/)
+  assert.doesNotMatch(await p.innerText('.cpPaper'),/in-sale SKU|Verify .*specification sheet/i)
+  await field('conclusion').locator('.writeCell').fill('Edited final paragraph.')
+  const result=await p.evaluate(()=>{
+   const x=structuredClone(collectionDesk.current())
+   x.old.post='<div class="fms-seo-container"><br><br>  <div><br>    <h4 onclick="run()">Older heading</h4><br>    <p>Original text<br><br>Second paragraph</p><br><br>    <div><br>      <ul><br>        <li><strong>One.</strong> First item</li><br>      </ul><br>    </div><br>  </div></div><script>bad()</script>'
+   x.old.faq='Previous question? | Previous answer.'
+   const html=pageExport.htmlPage(x)
+   const doc=new DOMParser().parseFromString(html,'text/html')
+   const brand=citationUI.render('<p>Stored copy [Supplemental material]. [待确认] [https://example.org]</p>')
+   const sample=weeklyGuide.checklist({url:'https://example.org/collections/beginner-rc-planes'})
+   const box=doc.querySelector('section[data-original="true"]')
+   return {html,brand,sample,heads:[...doc.querySelectorAll('h1,h2,h3,h4')].map(h=>h.textContent),box:box?box.textContent:'',divider:!!doc.querySelector('hr + section[data-original="true"]')}
+  })
+  assert.ok(result.heads.includes('Older heading'))
+  assert(!result.heads.join(' ').includes('never flown'))
+  assert.match(result.html,/never flown/)
+  assert.match(result.html,/Edited final paragraph\./)
+  assert.match(result.html,/Previous answer\./)
+  assert.match(result.html,/h4:before\{content:"H4"/)
+  assert.doesNotMatch(result.html,/onclick|bad\(\)|in-sale SKU|needs verified wingspan/)
+  assert.doesNotMatch(result.html,/<div\b/i)
+  const legacy=result.html.slice(result.html.indexOf('<h4>Older heading</h4>'),result.html.indexOf('<h2>FAQs</h2>'))
+  assert.doesNotMatch(legacy,/<br\b/i)
+  assert.match(legacy,/<h4>Older heading<\/h4><p>Original text<\/p><p>Second paragraph<\/p><ul><li><strong>One\.<\/strong> First item<\/li><\/ul>/)
+  assert.ok(result.divider,'原文与当前稿之间缺少分隔线')
+  assert.match(result.box,/Older heading/)
+  assert.match(result.box,/First item/)
+  assert.doesNotMatch(result.box,/Edited final paragraph\.|Previous answer\.|never flown/)
+  assert.match(result.brand,/sourcePill/)
+  assert.doesNotMatch(result.brand,/Supplemental|待确认/)
+  assert.match(result.sample,/High-wing trainer/)
+  const clash=await p.evaluate(()=>{
+   const x=structuredClone(collectionDesk.current())
+   x.old.post='<div><h2>Best gear: Quick Picks</h2><p>Old picks table.</p><h3>How to Choose Gear for Beginners</h3></div>'
+   x.catalogHeading='Best gear: Quick Picks'
+   x.guide='How to choose'
+   x.guideBody=''
+   x.placement='Quick Picks：与旧 H2 "Best gear: Quick Picks" 合并，保留旧表不删。'
+   const clashes=pageRules.headingClashes(x).map(c=>[c.key,c.title,c.old])
+   const html=pageExport.htmlPage(x)
+   const doc=new DOMParser().parseFromString(html,'text/html')
+   const notes=doc.querySelector('[data-internal="true"]')
+   const finished=weeklyGuide.finish({...x,questions:'Check facts.'})
+   return {clashes,notes:notes?notes.textContent:'',marked:[...doc.querySelectorAll('[data-clash]')].map(n=>n.tagName+'|'+n.getAttribute('data-clash')+'|'+n.textContent),questions:finished.questions}
+  })
+  assert.deepEqual(clash.clashes,[['catalogHeading','Best gear: Quick Picks','Best gear: Quick Picks'],['guide','How to choose','How to Choose Gear for Beginners']])
+  assert.match(clash.notes,/Best gear: Quick Picks/)
+  assert.match(clash.notes,/保留旧表不删/)
+  assert.deepEqual(clash.marked,['H2|Best gear: Quick Picks|Best gear: Quick Picks','H2|How to Choose Gear for Beginners|How to choose'])
+  assert.match(clash.questions,/Best gear: Quick Picks/)
+  assert.match(clash.questions,/合并/)
+  if(process.env.INKFLOW_PREVIEW){
+   const preview=await browser.newPage({viewport:{width:920,height:900}})
+   await preview.setContent(result.html)
+   await preview.screenshot({path:'../.scratch/export-1.11.1.png',fullPage:true})
+   await preview.close()
+  }
   assert.equal(calls.length,2)
   assert(calls.every(c=>c.consent===true))
   assert.equal(calls[0].extract,'提示词')
